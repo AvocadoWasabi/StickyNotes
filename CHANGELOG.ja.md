@@ -8,6 +8,7 @@
 
 ## 未リリース
 
+- GitHubの既定READMEを日本語に変更し、英語版を `README.en.md` に配置。簡体字中国語版と既存の日本語リンクを維持し、言語切り替え・配布物への全README同梱を更新。
 - 編集中のカーソル行のチェックON・OFFを切り替える、任意設定のショートカットを追加。カーソル位置・1回のUndo・通常の保存と競合検出を維持します。設定で登録・解除でき、既定は未設定です。[タスク入力](docs/TASK-EDITING.md#日本語)を参照。
 
 ## [0.0.8](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.8) — 2026-10-08

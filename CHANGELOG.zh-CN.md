@@ -8,6 +8,7 @@
 
 ## 未发布
 
+- 将 GitHub 默认 README 改为日语，英语版移至 `README.en.md`。保留简体中文版和现有日语链接，更新语言切换，并在分发包中包含所有 README 文件。
 - 新增可选的自定义快捷键，切换编辑时光标所在行的复选框。保留光标位置、单步撤销和正常保存／冲突检测。可在设置中设置或清除，默认未设置。参见[任务输入](docs/TASK-EDITING.md#简体中文)。
 
 ## [0.0.8](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.8) — 2026-10-08
