@@ -134,6 +134,17 @@ internal sealed class TaskEditorBehavior
         return true;
     }
 
+    // null: the editor cannot take an edit now (IME, read-only); false: nothing safely moves.
+    internal bool? MoveCheckedToEnd()
+    {
+        if (IsComposing || closed || editor.IsReadOnly) return null;
+        if (TaskReorder.MoveCheckedToEnd(editor.Text) is not { } edit) return false;
+        var caret = editor.CaretIndex;
+        Apply(edit, caret <= edit.Start ? caret : caret >= edit.Start + edit.Length ? caret + edit.Text.Length - edit.Length
+            : Math.Min(caret, edit.Start + edit.Text.Length));
+        return true;
+    }
+
     private bool ContinueTaskList()
     {
         try

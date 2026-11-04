@@ -1240,4 +1240,13 @@ También se cerrarán las notas que lo muestran. Quedará un archivo de recupera
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>Esta API interna de Tasks no es compatible. Busque actualizaciones de Tasks y de la aplicación. No se modificaron las tareas originales.</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>Mover tareas completadas al final</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>Se movieron las tareas completadas al final de cada lista</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>No hay tareas completadas que mover (las listas cuya estructura Markdown cambiaría no se modifican)</value>
+  </data>
 </root>

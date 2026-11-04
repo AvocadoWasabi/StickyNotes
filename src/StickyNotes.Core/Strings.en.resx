@@ -1148,4 +1148,13 @@ Notes displaying this file will also close. A recovery file remains in deleted-n
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>This Tasks internal API is unsupported. Check for updates to Tasks and the sticky-note app. The source tasks have not been changed.</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>Move checked tasks to end</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>Moved checked tasks to the end of each list</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>No checked tasks can be moved (lists whose Markdown structure would change are left unchanged)</value>
+  </data>
 </root>

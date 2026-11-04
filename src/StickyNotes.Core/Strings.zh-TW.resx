@@ -1240,4 +1240,13 @@ Google Tasks 為唯讀。Google Tasks API 的規格僅提供日期，無法取�
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>尚不支援此 Tasks 內部 API。請檢查 Tasks 和便利貼應用程式的更新。原始待辦事項未被修改。</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>將已完成任務移到結尾</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>已將已完成任務移到各清單結尾</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>沒有可移動的已完成任務（會改變Markdown結構的清單不作修改）</value>
+  </data>
 </root>

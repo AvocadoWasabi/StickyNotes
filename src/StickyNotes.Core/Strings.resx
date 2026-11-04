@@ -1148,4 +1148,13 @@ Google Tasksは読み取り専用です。Google Tasks APIの仕様上、取得�
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>このTasksの内部APIには対応していません。Tasksと付箋アプリの更新を確認してください。元のタスクは変更していません。</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>完了したタスクを末尾へ移動</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>完了したタスクを各リストの末尾へ移動しました</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>移動できる完了済みタスクはありません（Markdownの構造が変わるリストは変更しません）</value>
+  </data>
 </root>

@@ -1240,4 +1240,13 @@ Anteckningar som visar filen stängs också. En återställningsfil finns kvar i
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>Detta interna Tasks-API stöds inte. Kontrollera uppdateringar för Tasks och fästisappen. Källuppgifterna har inte ändrats.</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>Flytta klara uppgifter till slutet</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>Klara uppgifter har flyttats till slutet av varje lista</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>Inga klara uppgifter kan flyttas (listor vars Markdown-struktur skulle ändras lämnas oförändrade)</value>
+  </data>
 </root>

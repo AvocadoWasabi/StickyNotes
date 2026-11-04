@@ -8,6 +8,8 @@
 
 The shortcut works independently of task completion and the Tasks plugin. It updates only the checkbox character in the draft, retains the caret and supports Undo/Redo. Use the usual Save/Esc or focus-loss save workflow to write it. There is no completion-date, custom-status or recurrence processing for this editing shortcut. Selections, IME composition, ordinary text, code/HTML blocks, query source and continuation lines are unchanged. Nested, numbered and quoted Markdown task lines are supported; generated query results are not edited.
 
+**… → Move checked tasks to end** moves checked items (`[x]`/`[X]`) after the other items of each Markdown list, keeping their relative order. Unchecked tasks, plain bullets and custom statuses such as `[-]` stay in order. An item moves together with its child lists, continuation lines and code; child lists are reordered within their parent by the same rule. Blank lines between items and ordered-list numbers stay in position. Lists inside quotes and callouts are included; code blocks and Tasks/Dataview query blocks are not changed. If moving would change the Markdown structure (for example, a numbered item with children whose number width changes, or text after the list becoming part of a moved item), that list is left unchanged. The scope is the content the note shows (the linked section, or the whole body); the heading filter does not narrow it. In reading mode the change is saved immediately with the usual backup and conflict check. While editing, only the draft changes as one Undo step, and the usual save writes it. The menu item is disabled when no list has a checked task before an unchecked one; if every such list would change structure, nothing is moved and the status bar says so.
+
 **Settings → Task input completion → Automatic / ON / OFF** is unchanged. Automatic is the default for new and existing settings: the selected Obsidian vault must have Tasks enabled. Missing/disabled/unreachable Tasks and local mode keep suggestions off until manual ON. OFF always hides them. Detection is asynchronous on editor focus; obsolete responses cannot enable a newer session. Candidates are generated locally, without per-keystroke CLI calls. Checkbox operations and Enter checklist continuation remain separate from this setting.
 
 The standard emoji-format menu now follows the analyzed Tasks source, including these behaviors:
@@ -32,6 +34,8 @@ All rules, local dates, popup/IME/keys, activation policy and checkbox adapter r
 
 タスク入力補完やTasksプラグインの有無とは独立して動作します。下書きのチェック文字だけを変更し、カーソル位置を保持してUndo／Redoに対応します。ファイルへの書き込みは通常の保存／Esc／フォーカス喪失時の保存で行います。この編集用ショートカットでは完了日・カスタム状態・繰り返し処理は行いません。選択範囲がある場合、IME変換中、通常文・コード／HTMLブロック・クエリソース・継続行は変更しません。入れ子・番号付き・引用内のMarkdownタスク行にも対応し、生成されたクエリ結果は編集しません。
 
+**… → 完了したタスクを末尾へ移動**は、Markdownのリストごとに完了済み項目（`[x]`／`[X]`）を、相対順序を保ったまま他の項目の後ろへ移動します。未完了タスク・通常の箇条書き・`[-]`などの独自状態は順序を維持します。項目は子リスト・継続行・コードと一緒に移動し、子リストも同じ規則で親の中で並べ替えます。項目間の空行と番号付きリストの番号は位置を維持します。引用・コールアウト内のリストも対象で、コードブロック・Tasks／Dataviewのクエリブロックは変更しません。移動するとMarkdownの構造が変わるリスト（例：子項目を持つ番号付き項目で番号の桁数が変わる場合、リスト直後の文が移動した項目に取り込まれる場合）は変更しません。対象範囲は付箋が表示している本文（見出し連動ならその見出し、それ以外は本文全体）で、見出しフィルターでは絞り込みません。閲覧中は通常のバックアップ・競合検出付きで即時保存します。編集中は下書きだけを1回のUndoで戻せる変更として適用し、通常の保存で書き込みます。未完了より前に完了済みタスクがあるリストがない場合はメニューを無効表示にします。該当するリストがすべて構造の変わるリストだった場合は何も移動せず、ステータス欄に表示します。
+
 **設定 → タスク入力補完 → 自動／ON／OFF**は維持します。新規・既存設定の既定は自動で、対象Obsidian VaultのTasksが有効な場合のみ補完します。未導入・無効・接続確認失敗・ローカル方式では手動ONまで停止し、OFFでは常に非表示です。フォーカス時に非同期確認し、古い応答は破棄します。候補はローカル生成し、入力ごとのCLI通信はありません。チェック操作・Enterでのリスト継続はこの設定と独立しています。
 
 解析したTasks本家のソースに合わせ、絵文字形式の標準操作を次のように修正しました。
@@ -55,6 +59,8 @@ All rules, local dates, popup/IME/keys, activation policy and checkbox adapter r
 **设置 → 切换复选框的快捷键**可设置编辑时切换光标所在行`[ ]` ↔ `[x]`的按键（`[X]`也可取消勾选）。选中输入框，按Ctrl或Alt加字母、数字、Enter、Space或F1–F12，可同时按Shift（例如`Ctrl+Enter`）。保存、开始编辑、复制／粘贴／全选／撤销／重做和Alt+F4／Alt+Z保留组合不可设置。Delete／Backspace或**清除快捷键**移除绑定；保存设置后立即应用于打开的便签。新旧配置默认均未设置。
 
 快捷键独立于任务输入补全和Tasks插件。仅修改草稿的复选框字符，保留光标并支持撤销／重做。通过正常的保存／Esc／失去焦点时保存流程写入文件。此编辑快捷键不处理完成日期、自定义状态或重复任务。有选择范围、输入法组合输入时，以及普通文本、代码／HTML块、查询源码和续行均不修改。支持嵌套、编号和引用中的Markdown任务行，不编辑生成的查询结果。
+
+**… → 将已完成任务移到末尾**按Markdown列表将已完成项（`[x]`／`[X]`）保持相对顺序移到其他项之后。未完成任务、普通列表项及`[-]`等自定义状态保持顺序。列表项与其子列表、续行和代码一起移动；子列表按相同规则在父项内重排。项之间的空行及编号列表的编号保持位置。引用和标注块中的列表也适用；代码块及Tasks／Dataview查询块不修改。若移动会改变Markdown结构（例如带子项的编号项编号位数变化，或列表后的文字被并入移动后的项），则不修改该列表。范围为便签显示的内容（关联标题部分或整个正文），标题筛选不缩小范围。阅读模式下通过常规备份和冲突检查立即保存。编辑时仅以一次可撤销的修改应用于草稿，通过正常保存写入。若没有列表在未完成任务之前有已完成任务，菜单项为禁用状态；若所有此类列表都会改变结构，则不移动任何内容并在状态栏中显示。
 
 保留 **设置 → 任务输入补全 → 自动／ON／OFF**。新旧配置均默认自动，仅在目标Obsidian仓库已启用Tasks时显示候选。未安装、禁用、无法确认及本地模式下，手动ON前保持关闭；OFF始终关闭。获得焦点时异步检查，丢弃过期结果。候选在本地生成，不逐键调用CLI。复选框操作及Enter继续列表与此设置独立。
 

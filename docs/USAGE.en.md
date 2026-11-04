@@ -46,6 +46,7 @@ Assign a key (for example, `Ctrl+Enter`) under **Settings → Toggle checkbox sh
 | `… → Edit` / `Ctrl+E` | Edit the Markdown source |
 | `Save` / `Ctrl+S` / `Esc` | Save the file and return to reading mode |
 | `… → Reload` | Reload the source file, with confirmation if edits are unsaved |
+| `… → Move checked tasks to end` | Move checked tasks (`[x]`) to the end of each checklist, keeping their order. Reading mode saves immediately; while editing, only the draft changes (Undo is supported; the usual save writes it). See [scope and limits](TASK-EDITING.md#english) |
 | `…` | Open properties, fetch events, open existing files, link a section, access settings, or exit |
 | `… → Close this note` | Close this note without deleting its Markdown file |
 | `… → Exit app (save layout)`, or notification-area `Exit` | Exit the app |

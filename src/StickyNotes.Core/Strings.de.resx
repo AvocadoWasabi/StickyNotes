@@ -1240,4 +1240,13 @@ Notizen mit dieser Datei werden ebenfalls geschlossen. Eine Wiederherstellungsda
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>Diese interne Tasks-API wird nicht unterstützt. Prüfen Sie Updates für Tasks und die Haftnotiz-App. Quellaufgaben wurden nicht geändert.</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>Erledigte Aufgaben ans Ende verschieben</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>Erledigte Aufgaben wurden ans Ende jeder Liste verschoben</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>Keine erledigten Aufgaben verschiebbar (Listen, deren Markdown-Struktur sich ändern würde, bleiben unverändert)</value>
+  </data>
 </root>

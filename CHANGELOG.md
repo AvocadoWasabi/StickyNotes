@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- Add **… → Move checked tasks to end**, which moves checked tasks to the end of each checklist while keeping their order, children, blank lines and ordered-list numbers. Reading mode saves immediately with backup and conflict checks; while editing, only the draft changes as one Undo step.
+
 - Append a scope clarification and a reference to THIRD-PARTY-NOTICES.txt after the MIT text in LICENSE, in English, Japanese and Simplified Chinese.
 
 - Declare the AvocadoWasabi-owned code and documentation under MIT, distinguish third-party licenses in all README languages, preserve upstream copyright notices, and include LICENSE in distribution ZIPs.

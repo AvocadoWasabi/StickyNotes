@@ -1240,4 +1240,13 @@ Google Tasks API는 날짜만 제공하며 예약 시각은 가져올 수 없습
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>이 Tasks 내부 API는 지원하지 않습니다. Tasks와 메모 앱 업데이트를 확인하세요. 원본 할 일은 변경되지 않았습니다.</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>완료한 작업을 끝으로 이동</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>완료한 작업을 각 목록의 끝으로 이동했습니다</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>이동할 수 있는 완료 작업이 없습니다(Markdown 구조가 바뀌는 목록은 변경하지 않습니다)</value>
+  </data>
 </root>

@@ -611,6 +611,30 @@ public sealed partial class NoteWindow : Window
         catch (Exception ex) { status.Text = ex.Message; Render(); }
     }
 
+    private bool CanMoveCheckedTasks()
+    {
+        if (IsSaving || closed || app.IsChangingFolder || snapshot is null || (editing && editor.IsReadOnly)) return false;
+        // Building the menu must not fail on unusual Markdown; the item is just unavailable.
+        try { return TaskReorder.HasCandidates(editing ? editor.Text : content); }
+        catch { return false; }
+    }
+
+    internal void MoveCheckedTasksToEnd()
+    {
+        if (IsSaving || closed || app.IsChangingFolder) return;
+        // While editing, only the draft changes (one undo step); the usual save writes it.
+        if (editing)
+        {
+            if (taskEditor.MoveCheckedToEnd() is { } moved) status.Text = L10n.Text(moved ? "TaskReorder.Done" : "TaskReorder.None");
+            return;
+        }
+        if (snapshot is null) return;
+        if (TaskReorder.MoveCheckedToEnd(content) is not { } edit) { status.Text = L10n.Text("TaskReorder.None"); return; }
+        EnsureWritableSource();
+        SaveContent(content[..edit.Start] + edit.Text + content[(edit.Start + edit.Length)..]);
+        Render(); status.Text = L10n.Text("TaskReorder.Done");
+    }
+
     private void ReloadAsked()
     {
         if (IsSaving) return;
@@ -769,6 +793,7 @@ public sealed partial class NoteWindow : Window
         Add(L10n.Text("NoteWindow.Text07"), ReloadAsked);
         menu.Items.Add(RenameMenuItem());
         Add(L10n.Text("NoteWindow.Text52"), () => Process.Start(new ProcessStartInfo(ResolvePath()) { UseShellExecute = true }));
+        Add(L10n.Text("TaskReorder.Menu"), MoveCheckedTasksToEnd).IsEnabled = CanMoveCheckedTasks();
         menu.Items.Add(new Separator());
         var display = Group("NoteMenu.Display");
         var details = Add(L10n.Text("NoteWindow.Details"), () => tags.Visibility = tags.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible, display);

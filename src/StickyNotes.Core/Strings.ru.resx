@@ -1240,4 +1240,13 @@ API Google Tasks даёт даты без запланированного вр�
   <data name="TasksPreview.UnsupportedApi" xml:space="preserve">
     <value>Этот внутренний API Tasks не поддерживается. Проверьте обновления Tasks и приложения стикеров. Исходные задачи не изменялись.</value>
   </data>
+  <data name="TaskReorder.Menu" xml:space="preserve">
+    <value>Переместить выполненные задачи в конец</value>
+  </data>
+  <data name="TaskReorder.Done" xml:space="preserve">
+    <value>Выполненные задачи перемещены в конец каждого списка</value>
+  </data>
+  <data name="TaskReorder.None" xml:space="preserve">
+    <value>Нет выполненных задач для перемещения (списки, структура Markdown которых изменилась бы, не меняются)</value>
+  </data>
 </root>
