@@ -36,7 +36,11 @@ public partial class App : Application
             return $"{BuildFlavor.Profile}.{identity.User!.Value}.{process.SessionId}";
         }
     }
-    public static string DataDirectory { get; private set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), BuildFlavor.Profile);
+    private static readonly string DefaultDataDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), BuildFlavor.Profile);
+    public static string DataDirectory { get; private set; } = DefaultDataDirectory;
+    internal static string DesktopMutexName => "Local\\" + BuildFlavor.Profile + ".Desktop" +
+        (string.Equals(DataDirectory, DefaultDataDirectory, StringComparison.OrdinalIgnoreCase) ? "" :
+        "." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(DataDirectory).ToUpperInvariant()))));
     private static string ConfigPath => Path.Combine(DataDirectory, "settings.json");
     private static string TokenPath => Path.Combine(DataDirectory, "google-token.bin");
 
@@ -61,10 +65,22 @@ public partial class App : Application
         {
             MessageBox.Show(L10n.Text("App.xaml.Text01")); Shutdown(); return;
         }
+        if (installerSetup)
+        {
+            Safe(() =>
+            {
+                var previous = File.Exists(ConfigPath) ? ReadSetupSettings() : null;
+                if (previous is not null) Config = previous;
+                L10n.Initialize(Config.Language);
+                if (new ObsidianSetupWindow(this, previous).ShowDialog() == true)
+                    MessageBox.Show(L10n.Text("Setup.Saved"), L10n.Text("Setup.Title"), MessageBoxButton.OK, MessageBoxImage.Information);
+            });
+            Shutdown();
+            return;
+        }
         mutex = new Mutex(true, "Local\\" + BuildFlavor.Profile + ".Desktop", out ownsMutex);
         if (!ownsMutex)
         {
-            if (installerSetup) command = AppCommands.Parse(["--command", "settings"]);
             if (command is not null)
             {
                 try { AppCommandPipe.Send(CommandPipeName, command).GetAwaiter().GetResult(); }
@@ -75,13 +91,6 @@ public partial class App : Application
         }
         if (command?.Id == "exit") { Shutdown(); return; }
         Directory.CreateDirectory(DataDirectory);
-        if (installerSetup && !File.Exists(ConfigPath))
-        {
-            Safe(() => new ObsidianSetupWindow(this).ShowDialog());
-            Shutdown();
-            return;
-        }
-        if (installerSetup) command = AppCommands.Parse(["--command", "settings"]);
         if (File.Exists(ConfigPath))
         {
             try { Config = JsonSerializer.Deserialize<Settings>(File.ReadAllText(ConfigPath)) ?? new(); }

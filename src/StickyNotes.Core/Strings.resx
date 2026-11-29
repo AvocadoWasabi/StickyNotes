@@ -1157,14 +1157,17 @@ Google Tasksは読み取り専用です。Google Tasks APIの仕様上、取得�
   <data name="TaskReorder.None" xml:space="preserve">
     <value>移動できる完了済みタスクはありません（Markdownの構造が変わるリストは変更しません）</value>
   </data>
-  <data name="Setup.Title" xml:space="preserve"><value>Obsidian連携の初期設定</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>簡易設定：Obsidianとつなぐ</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>表示されたVaultを確認してください。新しい付箋はObsidianの既定の場所に保存されます。</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>Vault・保存先の変更</value></data>
   <data name="Setup.Check" xml:space="preserve"><value>Vaultを確認</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>ObsidianでCLIを有効にしてVaultを開き、「Vaultを確認」を押してください。</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>Obsidianの「設定 → 一般 → コマンドラインインターフェース」を有効にし、使いたい保管庫を開いたまま「Vaultを確認」を押してください。</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>Vault直下</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>Vault内の指定フォルダ</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>この設定で使う</value></data>
   <data name="Setup.Later" xml:space="preserve"><value>あとで設定する</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Vault内にある既存のフォルダを指定してください。</value></data>
+  <data name="Setup.Guide" xml:space="preserve"><value>Vault（保管庫）は、Obsidianでノートをまとめているフォルダです。Obsidianで使いたい保管庫を開いてください。「この設定で使う」を押すまで変更は保存されません。</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>付箋の編集中の内容を保存し、通知領域のSticky Notesアイコンを右クリックして「終了」を選んでください。この画面に戻り「この設定で使う」をもう一度押してください。</value></data>
+  <data name="Setup.Saved" xml:space="preserve"><value>設定を保存しました。スタートメニューから Markdown Sticky Notes を開くと、この保管庫を使えます。</value></data>
 </root>

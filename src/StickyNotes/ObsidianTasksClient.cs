@@ -166,7 +166,7 @@ internal static class ObsidianTasksClient
         catch { transfer.Dispose(); throw; }
     }
 
-    private static string VaultName(Settings settings)
+    internal static string VaultName(Settings settings)
     {
         var root = string.IsNullOrWhiteSpace(settings.ObsidianVaultFolder) ? "" : Path.GetFullPath(settings.ObsidianVaultFolder).TrimEnd('\\', '/');
         return string.IsNullOrWhiteSpace(settings.ObsidianVaultId) ? (root.Length == 0 ? "" : new DirectoryInfo(root).Name) : settings.ObsidianVaultId.Trim();

@@ -12,7 +12,9 @@ For Windows 10 / 11 (x64). No administrator access or separate .NET installation
 2. Extract everything and run `Install.cmd`. For a new installation, select an empty folder you can write to. To update, select the existing installation folder. Enter the full installation path or use **+** to browse the folder tree, then click **Install**.
 3. Start **Markdown Sticky Notes** from the Start menu.
 
-Enable the CLI in Obsidian, open your vault and choose **Set up Obsidian** after installation. Check the vault name and path shown automatically, then click **Use these settings**. New notes use the default location in Obsidian. To choose another vault or folder, expand **Change vault or note location**. Choose **Set up later** to skip. For an existing configuration, **Open current settings** opens the regular settings window.
+For a first installation, click **Install** to use the suggested folder, then **Quick setup**. If you already use Sticky Notes, click **Open quick setup only** on the first screen to skip installation.
+
+Open your vault (your notes folder) in Obsidian, confirm its name and location and click **Use these settings**. If detection fails, enable the command line interface in Obsidian under Settings → General, then click **Check vault**. Expand **Change vault or note location** to change the folder. Choose **Set up later** to close without saving. If Sticky Notes is running, you can preview setup. To save, exit the app from the notification area and retry in the same window.
 
 To run without installing, launch `StickyNotes.exe` in the extracted folder and keep all accompanying files. The app is unsigned, so Windows may show a confirmation. Automatic startup is not registered.
 

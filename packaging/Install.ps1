@@ -17,6 +17,31 @@ $shortcutPath = Join-Path $StartMenuDirectory "$appName.lnk"
 if ($ChooseDirectory) {
     Add-Type -AssemblyName System.Windows.Forms
     Add-Type -AssemblyName System.Drawing
+    [System.Windows.Forms.Application]::EnableVisualStyles()
+    $ui = switch ([Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName) {
+        'ja' { @{
+            Title='セットアップ'; Folder='アプリを置くフォルダ'; Guide='初めての方は、そのまま「インストール」を押してください。「+」で別の場所を選べます。付箋の保存場所は後で設定します。'
+            Manual='簡易設定だけ開く'; ManualHelp='すでにお使いの方は「簡易設定だけ開く」で、インストールせずにObsidianとの接続を確認・変更できます。'
+            Install='インストール'; Cancel='キャンセル'; Browse='インストール先を選んでください。更新する場合は今お使いのフォルダを選びます。'
+            Invalid='ドライブ名から始まるフォルダの場所を入力してください。例：D:\Apps\StickyNotes'
+            Done='インストール完了'; Next='スタートメニューから付箋を起動できます。Obsidianと連携する方は「簡易設定」へ進んでください。あとでこのインストーラからも開けます。'
+            Setup='簡易設定'; Later='閉じる'; Settings='現在の詳細設定'; Failed='設定画面を開けませんでした。'
+        } }
+        'zh' { @{
+            Title='安装向导'; Folder='应用安装目录'; Guide='首次使用时，直接点击“安装”即可。点击“+”可选择其他目录。便签的保存位置稍后设置。'
+            Manual='仅打开简易设置'; ManualHelp='已在使用？点击“仅打开简易设置”即可查看或更改 Obsidian 连接，无需重新安装。'
+            Install='安装'; Cancel='取消'; Browse='选择安装目录。更新时请选择原来的安装目录。'; Invalid='请输入完整目录路径，例如 D:\Apps\StickyNotes。'
+            Done='安装完成'; Next='可从开始菜单启动应用。点击“简易设置”连接 Obsidian，也可以稍后从安装程序打开。'
+            Setup='简易设置'; Later='关闭'; Settings='当前详细设置'; Failed='无法打开设置。'
+        } }
+        default { @{
+            Title='Setup'; Folder='Application folder'; Guide='For a first installation, click Install to use the suggested folder. Use + for another location. You will choose where to save your notes later.'
+            Manual='Open quick setup only'; ManualHelp='Already using Sticky Notes? Open quick setup to check or change your Obsidian connection without reinstalling.'
+            Install='Install'; Cancel='Cancel'; Browse='Choose an installation folder. For an update, select the folder you already use.'; Invalid='Enter a full folder path, such as D:\Apps\StickyNotes.'
+            Done='Installation complete'; Next='Open Sticky Notes from the Start menu. Choose Quick setup to connect Obsidian now, or open this installer again later.'
+            Setup='Quick setup'; Later='Close'; Settings='Advanced settings'; Failed='Could not open settings.'
+        } }
+    }
     if (Test-Path -LiteralPath $shortcutPath -PathType Leaf) {
         $previousExe = $shell.CreateShortcut($shortcutPath).TargetPath
         if ($previousExe -and (Test-Path -LiteralPath $previousExe -PathType Leaf)) {
@@ -26,32 +51,33 @@ if ($ChooseDirectory) {
 
     $form = New-Object System.Windows.Forms.Form
     try {
-        $form.Text = "$appName - Setup"
+        $form.Text = "$appName - $($ui.Title)"
         $form.FormBorderStyle = 'FixedDialog'
         $form.StartPosition = 'CenterScreen'
         $form.MinimizeBox = $false
         $form.MaximizeBox = $false
-        $form.ClientSize = [Drawing.Size]::new(550, 126)
+        $form.Font = [Drawing.SystemFonts]::MessageBoxFont
+        $form.ClientSize = [Drawing.Size]::new(580, 235)
         $form.AutoScaleMode = 'Font'
 
         $label = New-Object System.Windows.Forms.Label
-        $label.Text = 'Installation folder (enter a full path or browse with +)'
+        $label.Text = $ui.Folder
         $label.AutoSize = $true
-        $label.Location = [Drawing.Point]::new(12, 15)
+        $label.Location = [Drawing.Point]::new(12, 65)
 
         $pathBox = New-Object System.Windows.Forms.TextBox
-        $pathBox.AccessibleName = 'Installation folder'
-        $pathBox.SetBounds(12, 42, 482, 24)
+        $pathBox.AccessibleName = $ui.Folder
+        $pathBox.SetBounds(12, 90, 508, 24)
         $pathBox.Text = $InstallDirectory
 
         $browse = New-Object System.Windows.Forms.Button
         $browse.Text = '+'
-        $browse.AccessibleName = 'Browse for folder'
-        $browse.SetBounds(502, 40, 36, 25)
+        $browse.AccessibleName = $ui.Browse
+        $browse.SetBounds(528, 88, 40, 26)
         $browse.Add_Click({
             $picker = New-Object System.Windows.Forms.FolderBrowserDialog
             try {
-                $picker.Description = "Select the installation folder for $appName."
+                $picker.Description = $ui.Browse
                 $typed = $pathBox.Text.Trim().Trim('"')
                 if ([IO.Directory]::Exists($typed)) { $picker.SelectedPath = $typed }
                 if ($picker.ShowDialog($form) -eq [System.Windows.Forms.DialogResult]::OK) {
@@ -63,8 +89,8 @@ if ($ChooseDirectory) {
         })
 
         $install = New-Object System.Windows.Forms.Button
-        $install.Text = 'Install'
-        $install.SetBounds(374, 86, 78, 28)
+        $install.Text = $ui.Install
+        $install.SetBounds(314, 182, 138, 34)
         $install.Add_Click({
             $typed = $pathBox.Text.Trim().Trim('"')
             try {
@@ -74,7 +100,7 @@ if ($ChooseDirectory) {
             }
             if (-not $fullPath -or $typed -notmatch '^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+\\[^\\/]+)' -or
                 $fullPath.StartsWith('\\.\') -or $fullPath.StartsWith('\\?\') -or $typed -match '[?*]') {
-                [void][System.Windows.Forms.MessageBox]::Show($form, 'Enter a full folder path, such as D:\Apps\StickyNotes.')
+                [void][System.Windows.Forms.MessageBox]::Show($form, $ui.Invalid)
                 [void]$pathBox.Focus()
                 return
             }
@@ -82,14 +108,33 @@ if ($ChooseDirectory) {
             $form.DialogResult = 'OK'
         })
         $cancel = New-Object System.Windows.Forms.Button
-        $cancel.Text = 'Cancel'
+        $cancel.Text = $ui.Cancel
         $cancel.DialogResult = 'Cancel'
-        $cancel.SetBounds(460, 86, 78, 28)
-        $form.Controls.AddRange(@($label, $pathBox, $browse, $install, $cancel))
+        $cancel.SetBounds(460, 182, 108, 34)
+        $guide = New-Object System.Windows.Forms.Label
+        $guide.Text = $ui.Guide
+        $guide.SetBounds(12, 12, 556, 48)
+        $manualHelp = New-Object System.Windows.Forms.Label
+        $manualHelp.Text = $ui.ManualHelp
+        $manualHelp.SetBounds(12, 131, 556, 46)
+        $manual = New-Object System.Windows.Forms.Button
+        $manual.Text = $ui.Manual
+        $manual.DialogResult = 'Yes'
+        $manual.SetBounds(12, 182, 200, 34)
+        $form.Controls.AddRange(@($guide, $label, $pathBox, $browse, $manualHelp, $manual, $install, $cancel))
         $form.AcceptButton = $install
         $form.CancelButton = $cancel
         $form.ActiveControl = $pathBox
-        if ($form.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
+        $choice = $form.ShowDialog()
+        if ($choice -eq [System.Windows.Forms.DialogResult]::Yes) {
+            try {
+                Start-Process -FilePath $sourceExe -WorkingDirectory $sourceDirectory -ArgumentList '--setup-obsidian'
+            } catch {
+                [void][System.Windows.Forms.MessageBox]::Show($ui.Failed + [Environment]::NewLine + $_.Exception.Message)
+            }
+            return
+        }
+        if ($choice -ne [System.Windows.Forms.DialogResult]::OK) { return }
         $InstallDirectory = $pathBox.Text
     } finally {
         $form.Dispose()
@@ -144,31 +189,41 @@ if ($ChooseDirectory) {
     $settingsExist = Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "$profileFolder/settings.json")
     $done = New-Object System.Windows.Forms.Form
     try {
-        $done.Text = "$appName - Installation complete"
+        $done.Text = "$appName - $($ui.Done)"
         $done.FormBorderStyle = 'FixedDialog'
         $done.StartPosition = 'CenterScreen'
         $done.MaximizeBox = $false
         $done.MinimizeBox = $false
-        $done.ClientSize = [Drawing.Size]::new(430, 100)
+        $done.Font = [Drawing.SystemFonts]::MessageBoxFont
+        $done.ClientSize = [Drawing.Size]::new(560, 138)
         $label = New-Object System.Windows.Forms.Label
-        $label.Text = if ($settingsExist) { 'Installed. Your existing settings have been kept.' } else { 'Installed. You can now configure your Obsidian vault.' }
-        $label.SetBounds(12, 12, 406, 30)
+        $label.Text = $ui.Next
+        $label.SetBounds(12, 14, 536, 65)
         $open = New-Object System.Windows.Forms.Button
-        $open.Text = if ($settingsExist) { 'Open current settings' } else { 'Set up Obsidian' }
+        $open.Text = $ui.Setup
         $open.DialogResult = 'OK'
-        $open.SetBounds(110, 54, 160, 32)
+        $open.SetBounds(200, 86, 160, 34)
         $later = New-Object System.Windows.Forms.Button
-        $later.Text = if ($settingsExist) { 'Close' } else { 'Set up later' }
+        $later.Text = $ui.Later
         $later.DialogResult = 'Cancel'
-        $later.SetBounds(278, 54, 140, 32)
+        $later.SetBounds(376, 86, 172, 34)
         $done.Controls.AddRange(@($label, $open, $later))
         $done.AcceptButton = $open
         $done.CancelButton = $later
-        if ($done.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+        if ($settingsExist) {
+            $advanced = New-Object System.Windows.Forms.Button
+            $advanced.Text = $ui.Settings
+            $advanced.DialogResult = 'Yes'
+            $advanced.SetBounds(12, 86, 172, 34)
+            $done.Controls.Add($advanced)
+        }
+        $choice = $done.ShowDialog()
+        if ($choice -in 'OK','Yes') {
+            $arguments = if ($choice -eq 'Yes') { '--command settings' } else { '--setup-obsidian' }
             try {
-                Start-Process -FilePath $targetExe -WorkingDirectory $targetDirectory -ArgumentList '--setup-obsidian'
+                Start-Process -FilePath $targetExe -WorkingDirectory $targetDirectory -ArgumentList $arguments
             } catch {
-                [void][System.Windows.Forms.MessageBox]::Show("Installation completed. Could not open settings: " + $_.Exception.Message)
+                [void][System.Windows.Forms.MessageBox]::Show($ui.Failed + [Environment]::NewLine + $_.Exception.Message)
             }
         }
     } finally { $done.Dispose() }

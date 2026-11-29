@@ -1157,14 +1157,17 @@ Notes displaying this file will also close. A recovery file remains in deleted-n
   <data name="TaskReorder.None" xml:space="preserve">
     <value>No checked tasks can be moved (lists whose Markdown structure would change are left unchanged)</value>
   </data>
-  <data name="Setup.Title" xml:space="preserve"><value>Set up Obsidian</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Quick setup: Connect Obsidian</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>Confirm the vault shown below. New notes use the default location in Obsidian.</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>Change vault or note location</value></data>
   <data name="Setup.Check" xml:space="preserve"><value>Check vault</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>Enable the CLI in Obsidian, open your vault, then click Check vault.</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>In Obsidian, enable Settings → General → Command line interface. Keep your vault open and click Check vault.</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>Vault root</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>Folder inside the vault</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>Use these settings</value></data>
   <data name="Setup.Later" xml:space="preserve"><value>Set up later</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Choose an existing folder inside the vault.</value></data>
+  <data name="Setup.Guide" xml:space="preserve"><value>A vault is the folder where Obsidian keeps your notes. Open the vault you want to use in Obsidian. Changes are saved only when you choose Use these settings.</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Save your edits, then right-click the Sticky Notes notification area icon and choose Exit. Return here and click Use these settings again.</value></data>
+  <data name="Setup.Saved" xml:space="preserve"><value>Settings saved. Open Markdown Sticky Notes from the Start menu to use this vault.</value></data>
 </root>

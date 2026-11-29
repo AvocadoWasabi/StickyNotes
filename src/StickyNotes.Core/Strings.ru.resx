@@ -1249,14 +1249,17 @@ API Google Tasks даёт даты без запланированного вр�
   <data name="TaskReorder.None" xml:space="preserve">
     <value>Нет выполненных задач для перемещения (списки, структура Markdown которых изменилась бы, не меняются)</value>
   </data>
-  <data name="Setup.Title" xml:space="preserve"><value>Настройка Obsidian</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Быстрая настройка Obsidian</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>Подтвердите хранилище ниже. Новые заметки сохраняются в папке Obsidian по умолчанию.</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>Изменить хранилище или папку заметок</value></data>
   <data name="Setup.Check" xml:space="preserve"><value>Проверить хранилище</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>Включите CLI в Obsidian, откройте хранилище и нажмите «Проверить хранилище».</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>Включите интерфейс командной строки в настройках Obsidian в разделе «Основные». Оставьте хранилище открытым и нажмите «Проверить хранилище».</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>Корень хранилища</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>Папка в хранилище</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>Применить настройки</value></data>
   <data name="Setup.Later" xml:space="preserve"><value>Настроить позже</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Выберите существующую папку внутри хранилища.</value></data>
+  <data name="Setup.Guide" xml:space="preserve"><value>Хранилище — папка с заметками Obsidian. Откройте нужное хранилище в Obsidian. Изменения сохраняются при нажатии «Применить настройки».</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Сохраните заметки и завершите Sticky Notes через значок в области уведомлений. Вернитесь сюда и нажмите «Применить настройки».</value></data>
+  <data name="Setup.Saved" xml:space="preserve"><value>Настройки сохранены. Откройте Markdown Sticky Notes через меню «Пуск».</value></data>
 </root>

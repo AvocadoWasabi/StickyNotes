@@ -6,6 +6,7 @@ namespace StickyNotes;
 internal sealed class ObsidianSetupWindow : Window
 {
     private readonly App app;
+    private readonly Settings? previous;
     private readonly TextBox cli = new(), target = new(), relative = new();
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly ComboBox destination = new();
@@ -16,9 +17,10 @@ internal sealed class ObsidianSetupWindow : Window
     private CancellationTokenSource? lookup;
     private (string Root, string Name)? vault;
 
-    internal ObsidianSetupWindow(App app)
+    internal ObsidianSetupWindow(App app, Settings? previous = null)
     {
         this.app = app;
+        this.previous = previous;
         Title = L10n.Text("Setup.Title");
         Width = 580; SizeToContent = SizeToContent.Height; MaxHeight = SystemParameters.WorkArea.Height;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -26,6 +28,7 @@ internal sealed class ObsidianSetupWindow : Window
         Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         static TextBlock Label(string key) => new() {
             Text = L10n.Text(key), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 2) };
+        panel.Children.Add(Label("Setup.Guide"));
         var summary = Label("Setup.Help");
         panel.Children.Add(summary);
         status.Margin = new Thickness(0, 8, 0, 8);
@@ -36,13 +39,14 @@ internal sealed class ObsidianSetupWindow : Window
         options.Expanded += (_, _) => detect.Visibility = Visibility.Visible;
         options.Collapsed += (_, _) => { if (vault.HasValue) detect.Visibility = Visibility.Collapsed; };
         details.Children.Add(Label("TasksPreview.Cli"));
-        cli.Text = app.Config.ObsidianCli;
+        cli.Text = previous?.ObsidianCli ?? app.Config.ObsidianCli;
         details.Children.Add(BrowseRow(cli, () =>
         {
             var picker = new OpenFileDialog { Filter = "Obsidian CLI|Obsidian.com" };
             if (picker.ShowDialog(this) == true) cli.Text = picker.FileName;
         }));
         details.Children.Add(Label("TasksPreview.VaultId"));
+        target.Text = previous is null ? "" : ObsidianTasksClient.VaultName(previous);
         details.Children.Add(target);
         details.Children.Add(Label("StickyFolder.Title"));
         destination.ItemsSource = new[] { L10n.Text("CliDaily.Default"), L10n.Text("Setup.Root"), L10n.Text("Setup.Subfolder") };
@@ -97,7 +101,7 @@ internal sealed class ObsidianSetupWindow : Window
                 ObsidianVaultFolder = found.Root, ObsidianNotesFolder = folder,
                 ObsidianVaultId = string.IsNullOrWhiteSpace(target.Text) ? found.Name : target.Text.Trim()
             };
-            App.WriteSettings(settings, overwrite: false);
+            App.SaveSetup(settings, previous);
             DialogResult = true;
         });
     }
@@ -145,6 +149,12 @@ internal sealed class ObsidianSetupWindow : Window
             var found = await app.NoteSources(settings).DiscoverVaultAsync(request.Token);
             if (lookup != request) return;
             vault = found;
+            if (previous?.ObsidianNotesFolder is { } savedFolder &&
+                string.Equals(previous.ObsidianVaultFolder.TrimEnd('\\', '/'), found.Root.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase))
+            {
+                destination.SelectedIndex = savedFolder == "." ? 1 : 2;
+                relative.Text = savedFolder;
+            }
             status.Text = found.Name + Environment.NewLine + found.Root;
             detect.Visibility = options.IsExpanded ? Visibility.Visible : Visibility.Collapsed;
             destination.IsEnabled = save.IsEnabled = true;

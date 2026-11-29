@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using StickyNotes;
@@ -92,6 +93,56 @@ internal static partial class Program
                 Check(File.ReadAllBytes(path).SequenceEqual(before) && (!Directory.Exists(vault) || !Directory.EnumerateFiles(vault, "*", SearchOption.AllDirectories).Any()),
                     "installer: protects existing profile and vault contents");
             }
+            var existing = new Settings {
+                MainVaultName = "Work", ObsidianVaultId = "work-id", ObsidianVaultFolder = vault,
+                ObsidianNotesFolder = "Work/Sticky", ShowInTaskbar = true, Language = "ja",
+                Windows = [new() { Path = "note.md" }], RecentlyClosedWindows = [new() { Daily = true }],
+                AdditionalVaults = [new() { Id = "other", Name = "Other", Folder = Path.Combine(root, "other") }],
+                DefaultDailyVaultId = "other"
+            };
+            App.WriteSettings(existing, overwrite: true);
+            var configPath = Path.Combine(App.DataDirectory, "settings.json");
+            var original = File.ReadAllBytes(configPath);
+            var manual = new ObsidianSetupWindow(app, existing);
+            manual.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+            var fields = LogicalDescendants(manual).ToArray();
+            WaitFor(() => fields.OfType<ComboBox>().Single().IsEnabled, "manual setup: lookup completes");
+            Check(fields.OfType<TextBox>().Any(t => t.Text == "work-id") &&
+                fields.OfType<ComboBox>().Single().SelectedIndex == 2 && fields.OfType<TextBox>().Any(t => t.Text == "Work/Sticky"),
+                "manual setup: current target and note folder are prefilled");
+            manual.Close();
+            Check(File.ReadAllBytes(configPath).SequenceEqual(original), "manual setup: preview leaves the existing file byte-for-byte intact");
+            var edit = new Settings { MainVaultName = "My Vault", ObsidianVaultFolder = vault, ObsidianVaultId = "work-id", ObsidianNotesFolder = "." };
+            using var acquired = new ManualResetEventSlim();
+            using var release = new ManualResetEventSlim();
+            var running = Task.Run(() =>
+            {
+                using var mutex = new Mutex(true, App.DesktopMutexName);
+                acquired.Set(); release.Wait(); mutex.ReleaseMutex();
+            });
+            acquired.Wait();
+            try
+            {
+                App.SaveSetup(edit, existing);
+                throw new Exception("Expected running app to keep ownership of settings");
+            }
+            catch (InvalidOperationException ex) { Check(ex.Message == L10n.Text("Setup.CloseApp") && File.ReadAllBytes(configPath).SequenceEqual(original),
+                "manual setup: explains how to exit the running app without changing its settings"); }
+            finally { release.Set(); running.GetAwaiter().GetResult(); }
+            App.SaveSetup(edit, existing);
+            var updated = JsonSerializer.Deserialize<Settings>(File.ReadAllText(configPath))!;
+            Check(updated.MainVaultName == "Work" && updated.ShowInTaskbar && updated.Language == "ja" &&
+                updated.DefaultDailyVaultId == "other" && updated.AdditionalVaults.Single().Id == "other" &&
+                updated.ObsidianNotesFolder == "." && updated.Windows.Single().Path == "note.md" &&
+                updated.RecentlyClosedWindows.Single().Daily, "manual setup: saving preserves unrelated preferences, windows and history");
+            try { App.SaveSetup(edit, existing); throw new Exception("Expected a stale settings error"); }
+            catch (InvalidOperationException) { }
+            edit.ObsidianVaultFolder = Path.Combine(root, "new-vault"); edit.ObsidianVaultId = "new-id";
+            App.SaveSetup(edit, updated);
+            var switched = JsonSerializer.Deserialize<Settings>(File.ReadAllText(configPath))!;
+            Check(switched.ForVault(switched.Windows.Single().VaultId).ObsidianVaultFolder == vault &&
+                switched.ForVault(switched.RecentlyClosedWindows.Single().VaultId).ObsidianVaultId == "work-id",
+                "manual setup: existing note links keep their original vault after switching");
         }
         finally { dataDirectory.SetValue(null, originalDirectory); app.NoteSources = originalSource; }
     }

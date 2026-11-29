@@ -1249,14 +1249,17 @@ Notizen mit dieser Datei werden ebenfalls geschlossen. Eine Wiederherstellungsda
   <data name="TaskReorder.None" xml:space="preserve">
     <value>Keine erledigten Aufgaben verschiebbar (Listen, deren Markdown-Struktur sich ändern würde, bleiben unverändert)</value>
   </data>
-  <data name="Setup.Title" xml:space="preserve"><value>Obsidian einrichten</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>Schnelleinrichtung für Obsidian</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>Bestätigen Sie den angezeigten Vault. Neue Notizen verwenden den Standardordner von Obsidian.</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>Vault oder Notizordner ändern</value></data>
   <data name="Setup.Check" xml:space="preserve"><value>Vault prüfen</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>Aktivieren Sie die CLI in Obsidian, öffnen Sie den Vault und klicken Sie auf „Vault prüfen“.</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>Aktivieren Sie in Obsidian unter Einstellungen → Allgemein die Befehlszeilenschnittstelle. Lassen Sie den Vault geöffnet und klicken Sie auf „Vault prüfen“.</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>Vault-Stammordner</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>Ordner im Vault</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>Einstellungen übernehmen</value></data>
   <data name="Setup.Later" xml:space="preserve"><value>Später einrichten</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Wählen Sie einen vorhandenen Ordner im Vault.</value></data>
+  <data name="Setup.Guide" xml:space="preserve"><value>Ein Vault ist der Ordner, in dem Obsidian Ihre Notizen speichert. Öffnen Sie den gewünschten Vault in Obsidian. Änderungen werden erst mit „Einstellungen übernehmen“ gespeichert.</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Speichern Sie Ihre Änderungen und beenden Sie Sticky Notes über das Symbol im Infobereich. Klicken Sie hier erneut auf „Einstellungen übernehmen“.</value></data>
+  <data name="Setup.Saved" xml:space="preserve"><value>Einstellungen gespeichert. Öffnen Sie Markdown Sticky Notes über das Startmenü.</value></data>
 </root>

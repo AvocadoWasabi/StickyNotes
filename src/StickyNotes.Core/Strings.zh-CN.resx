@@ -1157,14 +1157,17 @@ Google Tasks 为只读。Google Tasks API 的规格仅提供日期，无法获�
   <data name="TaskReorder.None" xml:space="preserve">
     <value>没有可移动的已完成任务（会改变Markdown结构的列表不作修改）</value>
   </data>
-  <data name="Setup.Title" xml:space="preserve"><value>设置 Obsidian 连接</value></data>
+  <data name="Setup.Title" xml:space="preserve"><value>简易设置：连接 Obsidian</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>请确认下方的仓库。新便签默认保存在 Obsidian 指定的位置。</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>更改仓库或保存位置</value></data>
   <data name="Setup.Check" xml:space="preserve"><value>检查仓库</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>请在 Obsidian 中启用 CLI，打开仓库，然后点击“检查仓库”。</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>请在 Obsidian 的“设置 → 通用 → 命令行界面”中启用 CLI，保持仓库打开，然后点击“检查仓库”。</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>仓库根目录</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>仓库内的指定文件夹</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>使用这些设置</value></data>
   <data name="Setup.Later" xml:space="preserve"><value>稍后设置</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>请选择仓库内已有的文件夹。</value></data>
+  <data name="Setup.Guide" xml:space="preserve"><value>仓库是 Obsidian 存放笔记的文件夹。请在 Obsidian 中打开要使用的仓库。点击“使用这些设置”才会保存更改。</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>请保存便签，右键点击通知区域的 Sticky Notes 图标并退出，再返回此窗口点击“使用这些设置”。</value></data>
+  <data name="Setup.Saved" xml:space="preserve"><value>设置已保存。从开始菜单打开 Markdown Sticky Notes 即可使用此仓库。</value></data>
 </root>
