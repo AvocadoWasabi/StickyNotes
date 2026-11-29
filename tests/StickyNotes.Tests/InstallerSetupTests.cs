@@ -26,26 +26,41 @@ internal static partial class Program
                 app.NoteSources = settings => new NoteSource(settings, true, (_, _, _) => response.Task);
                 var window = new ObsidianSetupWindow(app);
                 var controls = LogicalDescendants(window).ToArray();
-                var fetch = controls.OfType<Button>().Single(b => Equals(b.Content, L10n.Text("CliDaily.Detect")));
+                var fetch = controls.OfType<Button>().Single(b => Equals(b.Content, L10n.Text("Setup.Check")));
                 var save = controls.OfType<Button>().Single(b => Equals(b.Content, L10n.Text("Setup.Save")));
                 var inputs = controls.OfType<TextBox>().ToArray();
                 var target = inputs[1];
                 var choice = controls.OfType<ComboBox>().Single();
                 void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Click(fetch);
-                target.Text = "changed";
-                response.SetResult(envelope);
-                Check(!save.IsEnabled && !File.Exists(path), "installer: changing the target invalidates the pending lookup");
-                response = new TaskCompletionSource<string>();
-                Click(fetch);
-                response.SetException(new IOException("offline"));
-                WaitFor(() => fetch.IsEnabled, "installer: failed lookup allows retry");
-                Check(!save.IsEnabled && controls.OfType<TextBlock>().Any(t => t.Text.Contains("offline")), "installer: connection error is visible");
-                target.Text = mode == 2 ? "explicit-id" : "";
-                response = new TaskCompletionSource<string>();
-                Click(fetch);
-                response.SetResult(envelope);
-                WaitFor(() => save.IsEnabled, "installer: confirmed vault enables save");
+                var options = controls.OfType<Expander>().Single();
+                window.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+                Check(!options.IsExpanded && !fetch.IsEnabled && !save.IsEnabled, "installer: first display looks up the vault with advanced fields collapsed");
+                if (mode == 0)
+                {
+                    response.SetResult(envelope);
+                    WaitFor(() => save.IsEnabled, "installer: automatic lookup enables confirmation without input");
+                    Check(!options.IsExpanded && fetch.Visibility == Visibility.Collapsed && !File.Exists(path),
+                        "installer: default vault only needs confirmation");
+                }
+                else
+                {
+                    options.IsExpanded = true;
+                    target.Text = "changed";
+                    response.SetResult(envelope);
+                    Check(!save.IsEnabled && !File.Exists(path), "installer: changing the target invalidates the pending lookup");
+                    response = new TaskCompletionSource<string>();
+                    Click(fetch);
+                    options.IsExpanded = false;
+                    response.SetException(new IOException("offline"));
+                    WaitFor(() => fetch.IsEnabled, "installer: failed lookup allows retry");
+                    Check(!save.IsEnabled && fetch.Visibility == Visibility.Visible && controls.OfType<TextBlock>().Any(t => t.Text.Contains("offline")), "installer: connection error and retry are visible");
+                    options.IsExpanded = true;
+                    target.Text = mode == 2 ? "explicit-id" : "";
+                    response = new TaskCompletionSource<string>();
+                    Click(fetch);
+                    response.SetResult(envelope);
+                    WaitFor(() => save.IsEnabled, "installer: confirmed vault enables save");
+                }
                 Check(!File.Exists(path) && !Directory.Exists(vault), "installer: lookup is read-only");
                 if (mode < 0)
                 {
@@ -57,6 +72,10 @@ internal static partial class Program
                 if (mode == 2)
                 {
                     inputs.Last().Text = "Work/Sticky";
+                    options.IsExpanded = false;
+                    Check(controls.OfType<TextBlock>().Any(t => t.Text == L10n.Format("StickyFolder.Current", "Work/Sticky")),
+                        "installer: collapsed form identifies the selected custom folder");
+                    options.IsExpanded = true;
                     Click(save);
                     Check(!Directory.Exists(vault) && !File.Exists(path), "installer: a missing custom folder can be corrected without creating files");
                     Directory.CreateDirectory(Path.Combine(vault, "Work", "Sticky"));

@@ -9,8 +9,9 @@ internal sealed class ObsidianSetupWindow : Window
     private readonly TextBox cli = new(), target = new(), relative = new();
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly ComboBox destination = new();
+    private readonly Expander options = new() { Header = L10n.Text("Setup.Options") };
     private readonly Button save = new() { Content = L10n.Text("Setup.Save"), IsEnabled = false };
-    private readonly Button detect = new() { Content = L10n.Text("CliDaily.Detect") };
+    private readonly Button detect = new() { Content = L10n.Text("Setup.Check") };
     private readonly DockPanel folderRow;
     private CancellationTokenSource? lookup;
     private (string Root, string Name)? vault;
@@ -19,29 +20,35 @@ internal sealed class ObsidianSetupWindow : Window
     {
         this.app = app;
         Title = L10n.Text("Setup.Title");
-        Width = 580; Height = 480;
+        Width = 580; SizeToContent = SizeToContent.Height; MaxHeight = SystemParameters.WorkArea.Height;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         var panel = new StackPanel { Margin = new Thickness(20) };
         Content = new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
-        void Label(string key) => panel.Children.Add(new TextBlock {
-            Text = L10n.Text(key), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 2) });
-        Label("Setup.Help");
-        Label("TasksPreview.Cli");
+        static TextBlock Label(string key) => new() {
+            Text = L10n.Text(key), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 2) };
+        var summary = Label("Setup.Help");
+        panel.Children.Add(summary);
+        status.Margin = new Thickness(0, 8, 0, 8);
+        panel.Children.Add(status);
+        var details = new StackPanel();
+        options.Content = details;
+        panel.Children.Add(options);
+        options.Expanded += (_, _) => detect.Visibility = Visibility.Visible;
+        options.Collapsed += (_, _) => { if (vault.HasValue) detect.Visibility = Visibility.Collapsed; };
+        details.Children.Add(Label("TasksPreview.Cli"));
         cli.Text = app.Config.ObsidianCli;
-        panel.Children.Add(BrowseRow(cli, () =>
+        details.Children.Add(BrowseRow(cli, () =>
         {
             var picker = new OpenFileDialog { Filter = "Obsidian CLI|Obsidian.com" };
             if (picker.ShowDialog(this) == true) cli.Text = picker.FileName;
         }));
-        Label("TasksPreview.VaultId");
-        panel.Children.Add(target);
-        panel.Children.Add(detect);
-        panel.Children.Add(status);
-        Label("StickyFolder.Title");
+        details.Children.Add(Label("TasksPreview.VaultId"));
+        details.Children.Add(target);
+        details.Children.Add(Label("StickyFolder.Title"));
         destination.ItemsSource = new[] { L10n.Text("CliDaily.Default"), L10n.Text("Setup.Root"), L10n.Text("Setup.Subfolder") };
         destination.SelectedIndex = 0;
         destination.IsEnabled = false;
-        panel.Children.Add(destination);
+        details.Children.Add(destination);
         folderRow = BrowseRow(relative, () =>
         {
             if (vault is not { } found) return;
@@ -49,15 +56,28 @@ internal sealed class ObsidianSetupWindow : Window
             if (picker.ShowDialog(this) == true) relative.Text = StickyFolderPath.Relative(found.Root, picker.FolderName);
         });
         folderRow.Visibility = Visibility.Collapsed;
-        panel.Children.Add(folderRow);
+        details.Children.Add(folderRow);
         var actions = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0) };
         actions.Children.Add(new Button { Content = L10n.Text("Setup.Later"), IsCancel = true });
+        actions.Children.Add(detect);
         actions.Children.Add(save);
         panel.Children.Add(actions);
-        destination.SelectionChanged += (_, _) => folderRow.Visibility = destination.SelectedIndex == 2 ? Visibility.Visible : Visibility.Collapsed;
+        void UpdateDestination()
+        {
+            folderRow.Visibility = destination.SelectedIndex == 2 ? Visibility.Visible : Visibility.Collapsed;
+            summary.Text = destination.SelectedIndex switch
+            {
+                1 => L10n.Format("StickyFolder.Current", L10n.Text("Setup.Root")),
+                2 => L10n.Format("StickyFolder.Current", string.IsNullOrWhiteSpace(relative.Text) ? L10n.Text("Setup.Subfolder") : relative.Text),
+                _ => L10n.Text("Setup.Help")
+            };
+        }
+        destination.SelectionChanged += (_, _) => UpdateDestination();
+        relative.TextChanged += (_, _) => UpdateDestination();
         cli.TextChanged += (_, _) => ResetLookup();
         target.TextChanged += (_, _) => ResetLookup();
         Closed += (_, _) => ResetLookup();
+        Loaded += OnFirstLoad;
         detect.Click += async (_, _) => await Fetch();
         save.Click += (_, _) => app.Safe(() =>
         {
@@ -82,6 +102,12 @@ internal sealed class ObsidianSetupWindow : Window
         });
     }
 
+    private async void OnFirstLoad(object sender, RoutedEventArgs args)
+    {
+        Loaded -= OnFirstLoad;
+        await Fetch();
+    }
+
     private static DockPanel BrowseRow(TextBox input, Action choose)
     {
         var row = new DockPanel();
@@ -99,6 +125,7 @@ internal sealed class ObsidianSetupWindow : Window
         vault = null;
         status.Text = "";
         detect.IsEnabled = true;
+        detect.Visibility = Visibility.Visible;
         destination.IsEnabled = save.IsEnabled = false;
         destination.SelectedIndex = 0;
         relative.Clear();
@@ -110,6 +137,7 @@ internal sealed class ObsidianSetupWindow : Window
         using var request = new CancellationTokenSource();
         lookup = request;
         detect.IsEnabled = false;
+        detect.Visibility = options.IsExpanded ? Visibility.Visible : Visibility.Collapsed;
         status.Text = L10n.Text("Vault.DiscoveryPending");
         try
         {
@@ -118,11 +146,16 @@ internal sealed class ObsidianSetupWindow : Window
             if (lookup != request) return;
             vault = found;
             status.Text = found.Name + Environment.NewLine + found.Root;
+            detect.Visibility = options.IsExpanded ? Visibility.Visible : Visibility.Collapsed;
             destination.IsEnabled = save.IsEnabled = true;
         }
         catch (Exception ex)
         {
-            if (lookup == request) status.Text = L10n.Format("Vault.DiscoveryFailed", ex.Message);
+            if (lookup == request)
+            {
+                status.Text = L10n.Text("Setup.RetryHelp") + Environment.NewLine + ex.Message;
+                detect.Visibility = Visibility.Visible;
+            }
         }
         finally
         {

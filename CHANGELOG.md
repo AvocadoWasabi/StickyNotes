@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- Initial setup detects the vault automatically so you can confirm it without entering a path or ID.
+
 - Configure the main Obsidian vault and sticky-note folder after installation, or open the regular settings window for an existing configuration.
 
 - Enter the full installation path in `Install.cmd`, or click **+** to browse the folder tree. For updates, the path field shows the existing installation when its Start menu shortcut is available.

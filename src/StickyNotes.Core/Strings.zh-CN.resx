@@ -1158,7 +1158,10 @@ Google Tasks 为只读。Google Tasks API 的规格仅提供日期，无法获�
     <value>没有可移动的已完成任务（会改变Markdown结构的列表不作修改）</value>
   </data>
   <data name="Setup.Title" xml:space="preserve"><value>设置 Obsidian 连接</value></data>
-  <data name="Setup.Help" xml:space="preserve"><value>请在 Obsidian 中启用 CLI 并打开仓库。将名称或 ID 留空即可获取 Obsidian 选定的仓库。</value></data>
+  <data name="Setup.Help" xml:space="preserve"><value>请确认下方的仓库。新便签默认保存在 Obsidian 指定的位置。</value></data>
+  <data name="Setup.Options" xml:space="preserve"><value>更改仓库或保存位置</value></data>
+  <data name="Setup.Check" xml:space="preserve"><value>检查仓库</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>请在 Obsidian 中启用 CLI，打开仓库，然后点击“检查仓库”。</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>仓库根目录</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>仓库内的指定文件夹</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>使用这些设置</value></data>
