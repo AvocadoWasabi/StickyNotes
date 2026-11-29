@@ -2,7 +2,7 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 A Windows application for displaying and editing Markdown files in sticky-note windows. It supports local files, Obsidian notes and specific headings in daily notes. Edits and checkbox changes are saved to the original Markdown file.
 
@@ -27,7 +27,7 @@ Sample notes rendered with the application’s WPF controls. These are not deskt
 | Markdown sticky notes only | This app | Turn off **Use Obsidian CLI** in Settings and choose a local folder |
 | Edit Obsidian notes | Running Obsidian + Obsidian CLI | Enable Obsidian **Settings → General → Command line interface**, then connect the vault in this app |
 | Today's daily note | CLI above + core **Daily notes** | Configure its folder/date format in Obsidian and create today's note |
-| Tasks queries and native checkbox behavior | CLI above + community **Tasks** plugin | Enable in the target vault; v0.0.11 requires stable **8.2.2+** |
+| Tasks queries and native checkbox behavior | CLI above + community **Tasks** plugin | Enable in the target vault; v0.0.12 requires stable **8.2.2+** |
 | Dataview queries | CLI above + **Dataview** | Enable in the target vault; LIST / TABLE / TASK supported |
 | Google events and tasks | Google account + your own OAuth setup | Enable Calendar API / Tasks API, obtain desktop OAuth JSON and [authorize](docs/GOOGLE-CALENDAR.en.md#setup) |
 
@@ -40,7 +40,7 @@ Sample notes rendered with the application’s WPF controls. These are not deskt
 3. In app Settings, check the absolute path to `Obsidian.com`, enter the vault name/ID and click **Get Vault folder via CLI**. Choose a note folder, then **Save and close**.
 4. Use `… → Create & open` to create a sticky note, open Markdown, link a section or display a daily note.
 
-For local-file settings, updates and removal, see the [installation guide](docs/INSTALL.en.md). The features and settings described here apply to v0.0.11. Changes by version are recorded in the [changelog](CHANGELOG.md#v0-0-11).
+For local-file settings, updates and removal, see the [installation guide](docs/INSTALL.en.md). The features and settings described here apply to v0.0.12. Changes by version are recorded in the [changelog](CHANGELOG.md#v0-0-12).
 
 ## Features
 
@@ -68,7 +68,7 @@ For local-file settings, updates and removal, see the [installation guide](docs/
 
 ## Supported scope and limitations
 
-- The UI in v0.0.11, README, setup and screenshots support **Japanese, English, Simplified Chinese, Taiwanese Mandarin (Traditional Chinese), Korean, German, Russian, Spanish and Swedish**. Detailed references generally remain in three languages. Save and restart to apply a language change.
+- The UI in v0.0.12, README, setup and screenshots support **Japanese, English, Simplified Chinese, Taiwanese Mandarin (Traditional Chinese), Korean, German, Russian, Spanish and Swedish**. Detailed references generally remain in three languages. Save and restart to apply a language change.
 - Obsidian must stay running for CLI integration. Internal API changes can affect compatibility.
 - Daily notes are not created automatically. Prepare today's note before adding the first daily sticky.
 - Obsidian themes and all plugin views are not reproduced. Images show alt text. DataviewJS, inline expressions and CALENDAR are unsupported.

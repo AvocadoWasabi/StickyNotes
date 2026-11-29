@@ -2,13 +2,13 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 Ett Windows-program för att visa och redigera Markdown-filer i fästisfönster. Det stöder lokala filer, Obsidian-anteckningar och enskilda avsnitt i dagliga anteckningar. Redigeringar och ändringar av kryssrutor sparas i den ursprungliga Markdown-filen.
 
 Programmet visar frågeresultat från Tasks och Dataview via Obsidian CLI och hämtar händelser från Google Calendar och uppgifter från Google Tasks.
 
-[Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) · [Installation och inställningar](docs/INSTALL.sv.md) · [Skärmbilder](docs/SCREENSHOTS.sv.md) · [v0.0.11](CHANGELOG.md#v0-0-11)
+[Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) · [Installation och inställningar](docs/INSTALL.sv.md) · [Skärmbilder](docs/SCREENSHOTS.sv.md) · [v0.0.12](CHANGELOG.md#v0-0-12)
 
 ## Skärmbilder
 
@@ -27,7 +27,7 @@ Windows 10 / 11 (x64). .NET ingår i ZIP-filen; administratörsrättigheter beh�
 | Bara Markdown | Den här appen | Stäng av Obsidian CLI och välj en lokal mapp |
 | Obsidian-anteckningar | Obsidian igång + inbyggd CLI | Aktivera Settings → General → Command line interface och anslut valvet |
 | Dagliga anteckningar | CLI + kärntillägget Daily notes | Ställ in mapp/datumformat och skapa dagens anteckning |
-| Tasks-frågor | CLI + tillägget Tasks | Aktivera i rätt valv; v0.0.11 kräver stabil version 8.2.2+ |
+| Tasks-frågor | CLI + tillägget Tasks | Aktivera i rätt valv; v0.0.12 kräver stabil version 8.2.2+ |
 | Dataview-frågor | CLI + Dataview | Aktivera i rätt valv; LIST / TABLE / TASK |
 | Google | Google-konto + egen OAuth-konfiguration | Aktivera Calendar API / Tasks API, importera OAuth-JSON för skrivbordsapp och godkänn åtkomst |
 
@@ -40,7 +40,7 @@ Windows 10 / 11 (x64). .NET ingår i ZIP-filen; administratörsrättigheter beh�
 3. Kontrollera den absoluta sökvägen till `Obsidian.com` och valvets namn/ID i appens inställningar. Hämta valvmappen via CLI, välj anteckningsmapp och spara.
 4. Skapa/öppna en anteckning eller länka ett avsnitt eller en daglig anteckning under `…`.
 
-Inställningar för lokala filer, uppdatering och avinstallation beskrivs i [installationsguiden](docs/INSTALL.sv.md). Funktioner och inställningar gäller v0.0.11. Ändringar per version finns i [ändringsloggen (på engelska)](CHANGELOG.md#v0-0-11).
+Inställningar för lokala filer, uppdatering och avinstallation beskrivs i [installationsguiden](docs/INSTALL.sv.md). Funktioner och inställningar gäller v0.0.12. Ändringar per version finns i [ändringsloggen (på engelska)](CHANGELOG.md#v0-0-12).
 
 ## Funktioner
 

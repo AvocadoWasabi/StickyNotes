@@ -2,13 +2,13 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 Eine Windows-Anwendung zum Anzeigen und Bearbeiten von Markdown-Dateien in Haftnotizfenstern. Sie unterstützt lokale Dateien, Obsidian-Notizen und einzelne Abschnitte von Tagesnotizen. Bearbeitungen und Änderungen an Checkboxen werden in der ursprünglichen Markdown-Datei gespeichert.
 
 Die Anwendung zeigt Tasks- und Dataview-Abfrageergebnisse über Obsidian CLI an und ruft Google-Calendar-Termine sowie Google Tasks ab.
 
-[Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) · [Installation und Einrichtung](docs/INSTALL.de.md) · [Bildschirmbeispiele](docs/SCREENSHOTS.de.md) · [v0.0.11](CHANGELOG.md#v0-0-11)
+[Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) · [Installation und Einrichtung](docs/INSTALL.de.md) · [Bildschirmbeispiele](docs/SCREENSHOTS.de.md) · [v0.0.12](CHANGELOG.md#v0-0-12)
 
 ## Bildschirmbeispiele
 
@@ -27,7 +27,7 @@ Windows 10 / 11 (x64). .NET ist im ZIP enthalten; keine Administratorrechte nöt
 | Nur Markdown | Diese App | Obsidian CLI in den Einstellungen ausschalten und lokalen Ordner wählen |
 | Obsidian-Notizen | Laufendes Obsidian + integrierte CLI | In Obsidian Settings → General → Command line interface aktivieren; Vault verbinden |
 | Tagesnotizen | CLI + Core-Plugin Daily notes | Ordner/Datumsformat einstellen und die heutige Notiz erstellen |
-| Tasks-Abfragen | CLI + Community-Plugin Tasks | Im Ziel-Vault aktivieren; v0.0.11 benötigt stabile Version 8.2.2+ |
+| Tasks-Abfragen | CLI + Community-Plugin Tasks | Im Ziel-Vault aktivieren; v0.0.12 benötigt stabile Version 8.2.2+ |
 | Dataview-Abfragen | CLI + Dataview | Im Ziel-Vault aktivieren; LIST / TABLE / TASK |
 | Google | Google-Konto + eigene OAuth-Konfiguration | Calendar API / Tasks API aktivieren, Desktop-OAuth-JSON importieren und autorisieren |
 
@@ -40,7 +40,7 @@ Windows 10 / 11 (x64). .NET ist im ZIP enthalten; keine Administratorrechte nöt
 3. In den App-Einstellungen den absoluten Pfad zu `Obsidian.com` und den Vault-Namen bzw. die ID prüfen. Den Vault-Ordner per CLI abrufen, Notizordner wählen und speichern.
 4. Unter `…` eine Notiz erstellen/öffnen oder eine Tagesnotiz bzw. einen Abschnitt verknüpfen.
 
-Einstellungen für lokale Dateien, Updates und Deinstallation beschreibt die [Installationsanleitung](docs/INSTALL.de.md). Die beschriebenen Funktionen und Einstellungen gelten für v0.0.11. Änderungen je Version stehen im [Änderungsprotokoll (Englisch)](CHANGELOG.md#v0-0-11).
+Einstellungen für lokale Dateien, Updates und Deinstallation beschreibt die [Installationsanleitung](docs/INSTALL.de.md). Die beschriebenen Funktionen und Einstellungen gelten für v0.0.12. Änderungen je Version stehen im [Änderungsprotokoll (Englisch)](CHANGELOG.md#v0-0-12).
 
 ## Funktionen
 

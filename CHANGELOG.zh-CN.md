@@ -6,7 +6,9 @@
 
 使用方法见 [README](README.zh-CN.md)，发布包见 [GitHub Releases](https://github.com/AvocadoWasabi/StickyNotes/releases)。
 
-## 未发布
+<a id="v0-0-12"></a>
+
+## [0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) — 2026-11-29
 
 - 设置未更改时可直接完成。如果另一实例正在使用设置，保存更改时可选择“是”请求其正常退出。退出后简易设置会继续保存。
 

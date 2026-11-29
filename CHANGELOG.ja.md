@@ -6,7 +6,9 @@
 
 使い方は [日本語README](README.ja.md)、公開後の配布ファイルは [GitHub Releases](https://github.com/AvocadoWasabi/StickyNotes/releases) を参照してください。
 
-## 未リリース
+<a id="v0-0-12"></a>
+
+## [0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) — 2026-11-29
 
 - 保存済みの設定をそのまま使う場合は、本体が動作中でも完了できます。変更を保存するときに別のSticky Notesが設定を使用中なら、「はい」で通常終了を依頼できます。本体が終了すると簡易設定が保存を続けます。
 

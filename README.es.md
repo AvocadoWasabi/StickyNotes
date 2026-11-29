@@ -2,13 +2,13 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 Aplicación de Windows para mostrar y editar archivos Markdown en ventanas de notas adhesivas. Admite archivos locales, notas de Obsidian y secciones concretas de notas diarias. Las ediciones y los cambios en las casillas se guardan en el archivo Markdown original.
 
 Admite resultados de consultas Tasks y Dataview mediante Obsidian CLI, así como la obtención de eventos de Google Calendar y tareas de Google Tasks.
 
-[Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) · [Instalación y configuración](docs/INSTALL.es.md) · [Ejemplos de pantalla](docs/SCREENSHOTS.es.md) · [v0.0.11](CHANGELOG.md#v0-0-11)
+[Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) · [Instalación y configuración](docs/INSTALL.es.md) · [Ejemplos de pantalla](docs/SCREENSHOTS.es.md) · [v0.0.12](CHANGELOG.md#v0-0-12)
 
 ## Ejemplos de pantalla
 
@@ -27,7 +27,7 @@ Windows 10 / 11 (x64). El ZIP incluye .NET; no necesitas permisos de administrad
 | Solo Markdown | Esta aplicación | Desactiva Obsidian CLI y elige una carpeta local |
 | Notas de Obsidian | Obsidian abierto + CLI integrada | Activa Settings → General → Command line interface y conecta la bóveda |
 | Notas diarias | CLI + complemento principal Daily notes | Configura carpeta/formato de fecha y crea la nota de hoy |
-| Consultas Tasks | CLI + complemento Tasks | Actívalo en la bóveda; v0.0.11 requiere la versión estable 8.2.2+ |
+| Consultas Tasks | CLI + complemento Tasks | Actívalo en la bóveda; v0.0.12 requiere la versión estable 8.2.2+ |
 | Consultas Dataview | CLI + Dataview | Actívalo en la bóveda; LIST / TABLE / TASK |
 | Google | Cuenta de Google + configuración OAuth propia | Activa Calendar API / Tasks API, importa JSON OAuth de escritorio y autoriza |
 
@@ -40,7 +40,7 @@ Windows 10 / 11 (x64). El ZIP incluye .NET; no necesitas permisos de administrad
 3. En los ajustes de la aplicación comprueba la ruta absoluta de `Obsidian.com` y el nombre/ID de la bóveda. Obtén la carpeta mediante CLI, elige una carpeta de notas y guarda.
 4. En `…`, crea/abre una nota o vincula una sección o nota diaria.
 
-La configuración de archivos locales, las actualizaciones y la desinstalación se describen en la [guía de instalación](docs/INSTALL.es.md). Las funciones y ajustes corresponden a v0.0.11. Los cambios por versión figuran en el [registro de cambios (en inglés)](CHANGELOG.md#v0-0-11).
+La configuración de archivos locales, las actualizaciones y la desinstalación se describen en la [guía de instalación](docs/INSTALL.es.md). Las funciones y ajustes corresponden a v0.0.12. Los cambios por versión figuran en el [registro de cambios (en inglés)](CHANGELOG.md#v0-0-12).
 
 ## Funciones
 

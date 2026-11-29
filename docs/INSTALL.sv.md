@@ -14,7 +14,7 @@ För Windows 10 / 11 (x64). Administratörsrättigheter och separat installation
 
 Du kan också köra `StickyNotes.exe` direkt ur den uppackade mappen och behålla alla medföljande filer. Appen är osignerad och Windows kan be om bekräftelse. Automatisk start registreras inte.
 
-Guiden gäller v0.0.11. Se [ändringsloggen (på engelska)](../CHANGELOG.md#v0-0-11) för flera valv, Tasks 8.2.2 och nio UI-språk.
+Guiden gäller v0.0.12. Se [ändringsloggen (på engelska)](../CHANGELOG.md#v0-0-11) för flera valv, Tasks 8.2.2 och nio UI-språk.
 
 ## 2. Lagringsplats och anslutning
 
@@ -37,7 +37,7 @@ Stäng av Obsidian CLI i inställningarna, välj lokal basmapp och anteckningsma
 | Integration | I Obsidian / Google | I Sticky Notes |
 | --- | --- | --- |
 | Dagliga anteckningar | Aktivera kärntillägget Daily notes, välj mapp och datumformat, skapa dagens anteckning | Visa en daglig anteckning i menyn för att skapa/öppna och välj rubrik; tomt visar hela anteckningen |
-| Tasks | Aktivera i rätt valv; v0.0.11 kräver stabil version 8.2.2 eller senare | Öppna en anteckning med ett `tasks`-block. [Inställningar och gränser (på engelska)](TASKS-CLI-PREVIEW.md#english) |
+| Tasks | Aktivera i rätt valv; v0.0.12 kräver stabil version 8.2.2 eller senare | Öppna en anteckning med ett `tasks`-block. [Inställningar och gränser (på engelska)](TASKS-CLI-PREVIEW.md#english) |
 | Dataview | Aktivera i rätt valv | Visa LIST / TABLE / TASK i `dataview`-block. [Inställningar och gränser (på engelska)](DATAVIEW.md#english) |
 | Google | Ställ in Calendar API, Tasks API och OAuth för skrivbordsapp i ett eget Cloud-projekt | Importera JSON, godkänn åtkomst och skriv `@calendar today` i ett eget stycke. [Anslutning (på engelska)](GOOGLE-CALENDAR.en.md#setup) |
 
@@ -45,7 +45,7 @@ Vanliga Markdown-kryssrutor kräver inte Tasks. Uppgiftsförslag är inställda 
 
 ## 4. Skapa och redigera anteckningar
 
-Skapa eller öppna Markdown via menyn för att skapa/öppna under `…`. Klicka i texten eller tryck `Ctrl+E` för att redigera; `Ctrl+S` / `Esc` sparar. Den första dagliga länken kräver dagens fil; appen skapar den inte automatiskt. Välj visningsspråk i inställningarna, spara och starta om. Gränssnittet i v0.0.11 stöder de nio språken i README.
+Skapa eller öppna Markdown via menyn för att skapa/öppna under `…`. Klicka i texten eller tryck `Ctrl+E` för att redigera; `Ctrl+S` / `Esc` sparar. Den första dagliga länken kräver dagens fil; appen skapar den inte automatiskt. Välj visningsspråk i inställningarna, spara och starta om. Gränssnittet i v0.0.12 stöder de nio språken i README.
 
 ## Felsökning
 

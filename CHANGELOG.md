@@ -6,7 +6,9 @@ User-facing changes are recorded here, newest releases first. Development commit
 
 See the [README](README.en.md) for usage and [GitHub Releases](https://github.com/AvocadoWasabi/StickyNotes/releases) for published packages when available.
 
-## Unreleased
+<a id="v0-0-12"></a>
+
+## [0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) — 2026-11-29
 
 - You can confirm unchanged settings while the app is running. If another instance is using the settings when you make changes, choose Yes to request a normal exit. Setup saves once that instance closes.
 

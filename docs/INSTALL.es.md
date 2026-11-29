@@ -14,7 +14,7 @@ Para Windows 10 / 11 (x64). No se requieren permisos de administrador ni una ins
 
 También puedes ejecutar `StickyNotes.exe` desde la carpeta extraída manteniendo todos sus archivos. La aplicación no está firmada; Windows puede pedir confirmación. No se configura inicio automático.
 
-Esta guía corresponde a v0.0.11. Consulta el [registro de cambios (en inglés)](../CHANGELOG.md#v0-0-11) para varias bóvedas, Tasks 8.2.2 y los nueve idiomas de interfaz.
+Esta guía corresponde a v0.0.12. Consulta el [registro de cambios (en inglés)](../CHANGELOG.md#v0-0-11) para varias bóvedas, Tasks 8.2.2 y los nueve idiomas de interfaz.
 
 ## 2. Ubicación y método de conexión
 
@@ -37,7 +37,7 @@ Desactiva Obsidian CLI en los ajustes, selecciona la carpeta base local y la car
 | Integración | En Obsidian / Google | En Sticky Notes |
 | --- | --- | --- |
 | Notas diarias | Activar el complemento principal Daily notes, configurar carpeta y formato de fecha, crear la nota de hoy | Elegir una nota diaria y un encabezado en el menú de creación/apertura; vacío muestra toda la nota |
-| Tasks | Activar en la bóveda de destino; v0.0.11 requiere la versión estable 8.2.2 o posterior | Abrir una nota con un bloque `tasks`. [Configuración y límites (en inglés)](TASKS-CLI-PREVIEW.md#english) |
+| Tasks | Activar en la bóveda de destino; v0.0.12 requiere la versión estable 8.2.2 o posterior | Abrir una nota con un bloque `tasks`. [Configuración y límites (en inglés)](TASKS-CLI-PREVIEW.md#english) |
 | Dataview | Activar en la bóveda de destino | Mostrar LIST / TABLE / TASK en bloques `dataview`. [Configuración y límites (en inglés)](DATAVIEW.md#english) |
 | Google | Configurar Calendar API, Tasks API y OAuth de escritorio en un proyecto Cloud propio | Importar JSON, autorizar y escribir `@calendar today` en un párrafo separado. [Conexión (en inglés)](GOOGLE-CALENDAR.en.md#setup) |
 
@@ -45,7 +45,7 @@ Las casillas normales de Markdown no requieren Tasks. Las sugerencias de tareas 
 
 ## 4. Creación y edición de notas
 
-Crea o abre Markdown desde el menú de creación/apertura en `…`. Haz clic en el texto o pulsa `Ctrl+E` para editar; `Ctrl+S` / `Esc` guarda. La primera vinculación diaria necesita el archivo de hoy; no se crea automáticamente. Elige el idioma en los ajustes, guarda y reinicia. La interfaz de v0.0.11 admite los nueve idiomas del README.
+Crea o abre Markdown desde el menú de creación/apertura en `…`. Haz clic en el texto o pulsa `Ctrl+E` para editar; `Ctrl+S` / `Esc` guarda. La primera vinculación diaria necesita el archivo de hoy; no se crea automáticamente. Elige el idioma en los ajustes, guarda y reinicia. La interfaz de v0.0.12 admite los nueve idiomas del README.
 
 ## Solución de problemas
 

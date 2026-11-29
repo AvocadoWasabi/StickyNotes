@@ -2,7 +2,7 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 用於在便利貼視窗中顯示與編輯 Markdown 檔案的 Windows 應用程式。支援本機檔案、Obsidian 筆記，以及每日筆記中的特定標題區段。編輯內容與核取方塊變更會儲存到原始 Markdown 檔案。
 
@@ -27,7 +27,7 @@
 | 僅使用 Markdown 便利貼 | 本應用程式 | 在設定中關閉 **使用 Obsidian CLI（預設）**，選擇本機資料夾 |
 | 編輯 Obsidian 筆記 | 執行中的 Obsidian＋Obsidian CLI | 啟用 Obsidian **Settings → General → Command line interface**，在本應用程式連接 Vault |
 | 今日每日筆記 | 上述 CLI＋核心 **Daily notes** 外掛 | 在 Obsidian 設定資料夾與日期格式，建立今日筆記 |
-| Tasks 查詢與原生勾選行為 | 上述 CLI＋社群 **Tasks** 外掛 | 在目標 Vault 啟用；v0.0.11需要穩定版 **8.2.2 以上** |
+| Tasks 查詢與原生勾選行為 | 上述 CLI＋社群 **Tasks** 外掛 | 在目標 Vault 啟用；v0.0.12需要穩定版 **8.2.2 以上** |
 | Dataview 查詢 | 上述 CLI＋**Dataview** | 在目標 Vault 啟用；支援 LIST / TABLE / TASK |
 | Google 行程與任務 | Google 帳戶＋自己的 OAuth 設定 | 啟用 Calendar API / Tasks API，準備桌面版 OAuth JSON 並[授權（英文）](docs/GOOGLE-CALENDAR.en.md#setup) |
 
@@ -40,7 +40,7 @@
 3. 在應用程式設定中確認 `Obsidian.com` 的絕對路徑，輸入 Vault 名稱／ID，按 **透過 CLI 取得 Vault 儲存目錄**。選擇儲存資料夾，再按 **儲存並關閉**。
 4. 從 `… → 建立與開啟` 新增便利貼、開啟 Markdown、連結筆記區段或顯示每日筆記。
 
-本機檔案設定、更新與移除請參閱[安裝指南](docs/INSTALL.zh-TW.md)。此處的功能與設定適用於 v0.0.11。各版本變更見[更新紀錄（英文）](CHANGELOG.md#v0-0-11)。
+本機檔案設定、更新與移除請參閱[安裝指南](docs/INSTALL.zh-TW.md)。此處的功能與設定適用於 v0.0.12。各版本變更見[更新紀錄（英文）](CHANGELOG.md#v0-0-12)。
 
 ## 功能清單
 
@@ -68,7 +68,7 @@
 
 ## 支援範圍與限制
 
-- v0.0.11的 UI、README、安裝指南與畫面範例支援**日文、英文、簡體中文、台灣華語（繁體中文）、韓文、德文、俄文、西班牙文、瑞典文**九種語言。詳細參考資料通常仍為三種語言。變更語言後請儲存並重新啟動。
+- v0.0.12的 UI、README、安裝指南與畫面範例支援**日文、英文、簡體中文、台灣華語（繁體中文）、韓文、德文、俄文、西班牙文、瑞典文**九種語言。詳細參考資料通常仍為三種語言。變更語言後請儲存並重新啟動。
 - CLI 整合需要 Obsidian 持續執行；內部 API 變動可能影響相容性。
 - 不會自動建立每日筆記，首次新增前請準備今日筆記。
 - 不完整重現 Obsidian 主題與外掛檢視。圖片顯示替代文字；不支援 DataviewJS、行內運算式與 CALENDAR。

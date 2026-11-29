@@ -2,7 +2,7 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 Markdownファイルを付箋形式のウィンドウで表示・編集するWindowsアプリケーションです。ローカルファイルのほか、Obsidianのノートやデイリーノート内の特定の見出しを表示できます。編集内容とチェックボックスの変更は、元のMarkdownファイルに保存します。
 
@@ -27,7 +27,7 @@ Obsidian CLIによるTasks・Dataviewのクエリ結果表示と、Google Calend
 | ローカルMarkdownの表示・編集 | Markdown Sticky Notes | 設定で **Obsidian CLIを使用する** をオフにし、ローカル保存先を選択 |
 | Obsidianのノートを編集 | 起動中のObsidian＋Obsidian CLI | Obsidianの **設定 → 一般 → コマンドラインインターフェース** を有効化し、アプリにVaultを登録 |
 | デイリーノートの表示 | 上記＋コア **デイリーノート** | Obsidianで保存フォルダ・日付形式を設定し、今日のノートを作成 |
-| Tasksクエリ・チェック処理 | 上記CLI＋コミュニティプラグイン **Tasks** | 対象Vaultで有効化。v0.0.11は安定版 **8.2.2以降**が必要 |
+| Tasksクエリ・チェック処理 | 上記CLI＋コミュニティプラグイン **Tasks** | 対象Vaultで有効化。v0.0.12は安定版 **8.2.2以降**が必要 |
 | Dataviewクエリ | 上記CLI＋**Dataview** | 対象Vaultで有効化。LIST / TABLE / TASKに対応 |
 | Googleの予定・タスク | Googleアカウント＋利用者自身のOAuth設定 | Calendar API / Tasks API、デスクトップ用OAuth JSONを用意し[認証](docs/GOOGLE-CALENDAR.md#setup) |
 
@@ -40,7 +40,7 @@ Obsidian CLIによるTasks・Dataviewのクエリ結果表示と、Google Calend
 3. アプリの設定で `Obsidian.com` の絶対パスを確認し、Vault名／IDを入力し、**Vaultの保存フォルダをCLIから取得** をクリックします。保存先を選択し、**保存して閉じる** をクリックします。
 4. `… → 作成・開く` から、新規作成・既存Markdownの表示・見出しの連携・デイリーノートの表示を選択します。
 
-Obsidianを使用しない場合の設定、更新、アンインストールは[導入ガイド](docs/INSTALL.md)を参照してください。アプリの機能・設定はv0.0.11に対応しています。バージョンごとの変更は[変更履歴](CHANGELOG.ja.md#v0-0-11)に記載しています。
+Obsidianを使用しない場合の設定、更新、アンインストールは[導入ガイド](docs/INSTALL.md)を参照してください。アプリの機能・設定はv0.0.12に対応しています。バージョンごとの変更は[変更履歴](CHANGELOG.ja.md#v0-0-12)に記載しています。
 
 ## 機能一覧
 
@@ -68,7 +68,7 @@ Obsidianを使用しない場合の設定、更新、アンインストールは
 
 ## 対応範囲と制約
 
-- v0.0.11のUI・README・導入ガイド・画面例は**日本語・英語・簡体字中国語・台湾華語（繁体字）・韓国語・ドイツ語・ロシア語・スペイン語・スウェーデン語**の9言語です。詳細資料は原則3言語です。言語変更は保存して再起動すると反映されます。
+- v0.0.12のUI・README・導入ガイド・画面例は**日本語・英語・簡体字中国語・台湾華語（繁体字）・韓国語・ドイツ語・ロシア語・スペイン語・スウェーデン語**の9言語です。詳細資料は原則3言語です。言語変更は保存して再起動すると反映されます。
 - Obsidian連携中はObsidianの常時起動が必要です。内部APIに依存し、更新で互換性が変わる場合があります。
 - デイリーノートは自動作成しません。初回は今日のノートを用意してください。
 - Obsidianのテーマや全プラグインの表示は再現しません。画像は代替テキストで表示。DataviewJS・インライン式・CALENDARは未対応です。

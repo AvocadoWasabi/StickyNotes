@@ -14,7 +14,7 @@ Für Windows 10 / 11 (x64). Administratorrechte und eine zusätzliche .NET-Insta
 
 Alternativ `StickyNotes.exe` direkt aus dem entpackten Ordner starten und alle Begleitdateien behalten. Die App ist unsigniert; Windows kann eine Bestätigung verlangen. Autostart wird nicht eingerichtet.
 
-Diese Anleitung gilt für v0.0.11. Mehrere Vaults, Tasks 8.2.2 und neun UI-Sprachen sind im [Änderungsprotokoll (Englisch)](../CHANGELOG.md#v0-0-11) beschrieben.
+Diese Anleitung gilt für v0.0.12. Mehrere Vaults, Tasks 8.2.2 und neun UI-Sprachen sind im [Änderungsprotokoll (Englisch)](../CHANGELOG.md#v0-0-11) beschrieben.
 
 ## 2. Speicherort und Verbindung
 
@@ -37,7 +37,7 @@ Deaktivieren Sie Obsidian CLI in den Einstellungen, wählen Sie den lokalen Basi
 | Integration | In Obsidian / Google | In Sticky Notes |
 | --- | --- | --- |
 | Tagesnotizen | Core-Plugin Daily notes aktivieren, Ordner und Datumsformat setzen, heutige Notiz erstellen | Im Menü zum Erstellen/Öffnen eine Tagesnotiz anzeigen und eine Überschrift auswählen; leer zeigt die ganze Notiz |
-| Tasks | Im Ziel-Vault aktivieren; v0.0.11 erfordert stabile Version 8.2.2 oder neuer | Notiz mit einem `tasks`-Codeblock öffnen. [Anleitung und Grenzen (Englisch)](TASKS-CLI-PREVIEW.md#english) |
+| Tasks | Im Ziel-Vault aktivieren; v0.0.12 erfordert stabile Version 8.2.2 oder neuer | Notiz mit einem `tasks`-Codeblock öffnen. [Anleitung und Grenzen (Englisch)](TASKS-CLI-PREVIEW.md#english) |
 | Dataview | Im Ziel-Vault aktivieren | LIST / TABLE / TASK in `dataview`-Blöcken anzeigen. [Anleitung und Grenzen (Englisch)](DATAVIEW.md#english) |
 | Google | Calendar API, Tasks API und Desktop-OAuth im eigenen Cloud-Projekt einrichten | JSON importieren, autorisieren und `@calendar today` in einen eigenen Absatz schreiben. [Verbindung (Englisch)](GOOGLE-CALENDAR.en.md#setup) |
 
@@ -45,7 +45,7 @@ Normale Markdown-Checkboxen benötigen Tasks nicht. Aufgabenvorschläge stehen s
 
 ## 4. Notizen erstellen und bearbeiten
 
-Erstellen oder öffnen Sie Markdown über das Menü zum Erstellen/Öffnen unter `…`. Klicken Sie in den Text oder drücken Sie `Ctrl+E` zum Bearbeiten; `Ctrl+S` / `Esc` speichert. Für die erste Tagesverknüpfung muss die heutige Datei vorhanden sein; sie wird nicht automatisch erstellt. Wählen Sie die Anzeigesprache in den Einstellungen, speichern Sie und starten Sie neu. Die UI von v0.0.11 unterstützt die neun im README genannten Sprachen.
+Erstellen oder öffnen Sie Markdown über das Menü zum Erstellen/Öffnen unter `…`. Klicken Sie in den Text oder drücken Sie `Ctrl+E` zum Bearbeiten; `Ctrl+S` / `Esc` speichert. Für die erste Tagesverknüpfung muss die heutige Datei vorhanden sein; sie wird nicht automatisch erstellt. Wählen Sie die Anzeigesprache in den Einstellungen, speichern Sie und starten Sie neu. Die UI von v0.0.12 unterstützt die neun im README genannten Sprachen.
 
 ## Fehlerbehebung
 

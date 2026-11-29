@@ -2,7 +2,7 @@
 
 # Markdown Sticky Notes
 
-[v0.0.11](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.11) · Windows 10 / 11 (x64)
+[v0.0.12](https://github.com/AvocadoWasabi/StickyNotes/releases/tag/v0.0.12) · Windows 10 / 11 (x64)
 
 Markdown 파일을 메모 창으로 표시하고 편집하는 Windows 애플리케이션입니다. 로컬 파일, Obsidian 노트, 데일리 노트의 특정 제목 아래 내용을 표시할 수 있습니다. 편집 내용과 체크박스 변경은 원본 Markdown 파일에 저장합니다.
 
@@ -27,7 +27,7 @@ Obsidian CLI를 통한 Tasks·Dataview 쿼리 결과 표시와 Google Calendar·
 | Markdown 메모만 사용 | 이 앱 | 설정에서 **Obsidian CLI 사용(기본값)**를 끄고 로컬 폴더 선택 |
 | Obsidian 노트 편집 | 실행 중인 Obsidian＋Obsidian CLI | Obsidian **Settings → General → Command line interface**를 켜고 앱에서 보관함 연결 |
 | 오늘의 데일리 노트 | 위 CLI＋코어 **Daily notes** 플러그인 | Obsidian에서 폴더와 날짜 형식을 설정하고 오늘 노트 생성 |
-| Tasks 검색과 원래의 체크 동작 | 위 CLI＋커뮤니티 **Tasks** 플러그인 | 대상 보관함에서 활성화. v0.0.11은 정식 **8.2.2 이상** 필요 |
+| Tasks 검색과 원래의 체크 동작 | 위 CLI＋커뮤니티 **Tasks** 플러그인 | 대상 보관함에서 활성화. v0.0.12은 정식 **8.2.2 이상** 필요 |
 | Dataview 검색 | 위 CLI＋**Dataview** | 대상 보관함에서 활성화. LIST / TABLE / TASK 지원 |
 | Google 일정과 할 일 | Google 계정＋직접 구성한 OAuth | Calendar API / Tasks API 활성화, 데스크톱 OAuth JSON 준비 및 [인증(영어)](docs/GOOGLE-CALENDAR.en.md#setup) |
 
@@ -40,7 +40,7 @@ Obsidian CLI를 통한 Tasks·Dataview 쿼리 결과 표시와 Google Calendar·
 3. 앱 설정에서 `Obsidian.com`의 절대 경로를 확인합니다. 보관함 이름／ID를 입력하고 **CLI로 보관함 폴더 가져오기**를 누릅니다. 저장 폴더를 선택한 뒤 **저장 후 닫기**를 누릅니다.
 4. `… → 만들기 및 열기`에서 새 메모, 기존 Markdown, 노트의 일부 또는 데일리 노트를 선택합니다.
 
-로컬 파일 설정, 업데이트, 제거는 [설치 안내](docs/INSTALL.ko.md)를 참고하세요. 기능과 설정은 v0.0.11 기준입니다. 버전별 변경은 [변경 기록(영어)](CHANGELOG.md#v0-0-11)에 있습니다.
+로컬 파일 설정, 업데이트, 제거는 [설치 안내](docs/INSTALL.ko.md)를 참고하세요. 기능과 설정은 v0.0.12 기준입니다. 버전별 변경은 [변경 기록(영어)](CHANGELOG.md#v0-0-12)에 있습니다.
 
 ## 기능 목록
 
@@ -68,7 +68,7 @@ Obsidian CLI를 통한 Tasks·Dataview 쿼리 결과 표시와 Google Calendar·
 
 ## 지원 범위와 제한
 
-- v0.0.11의 UI·README·설치 안내·화면 예시는 **일본어·영어·중국어 간체·대만 중국어(번체)·한국어·독일어·러시아어·스페인어·스웨덴어**를 지원합니다. 상세 참고 문서는 주로 3개 언어입니다. 언어 변경은 저장 후 재시작하면 적용됩니다.
+- v0.0.12의 UI·README·설치 안내·화면 예시는 **일본어·영어·중국어 간체·대만 중국어(번체)·한국어·독일어·러시아어·스페인어·스웨덴어**를 지원합니다. 상세 참고 문서는 주로 3개 언어입니다. 언어 변경은 저장 후 재시작하면 적용됩니다.
 - CLI 연동 중에는 Obsidian을 계속 실행해야 합니다. 내부 API 변경으로 호환성이 달라질 수 있습니다.
 - 데일리 노트는 자동 생성하지 않습니다. 처음 연결하기 전에 오늘 노트를 준비하세요.
 - Obsidian 테마와 모든 플러그인 화면을 그대로 재현하지 않습니다. 이미지는 대체 텍스트로 표시하며 DataviewJS·인라인 표현식·CALENDAR는 지원하지 않습니다.
