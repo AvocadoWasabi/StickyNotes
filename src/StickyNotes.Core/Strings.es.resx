@@ -1259,6 +1259,7 @@ También se cerrarán las notas que lo muestran. Quedará un archivo de recupera
   <data name="Setup.Later" xml:space="preserve"><value>Configurar más tarde</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Elige una carpeta existente dentro de la bóveda.</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>La bóveda es la carpeta donde Obsidian guarda tus notas. Abre la que quieras usar. Los cambios se guardan al pulsar «Usar esta configuración».</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>Guarda tus cambios y sal de Sticky Notes desde el icono del área de notificación. Vuelve aquí y pulsa «Usar esta configuración».</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Cierra las demás ventanas de configuración rápida. Si Sticky Notes sigue en el área de notificación, guarda tus cambios y sal de la aplicación. Vuelve a pulsar «Usar esta configuración».</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>Configuración guardada. Abre Markdown Sticky Notes desde el menú Inicio para usar esta bóveda.</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>Otra instancia de Sticky Notes está usando estos ajustes. Puede estar en el área de notificación. ¿Quieres pedirle que se cierre y guardar después los cambios?</value></data>
 </root>

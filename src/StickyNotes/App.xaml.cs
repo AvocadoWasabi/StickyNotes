@@ -27,20 +27,20 @@ public partial class App : Application
     private bool ownsMutex;
     private AppCommandPipe? commandPipe;
     private TemporaryFrontHotkey? temporaryFrontHotkey;
-    private static string CommandPipeName
+    internal static string CommandPipeName
     {
         get
         {
             using var identity = WindowsIdentity.GetCurrent();
             using var process = Process.GetCurrentProcess();
-            return $"{BuildFlavor.Profile}.{identity.User!.Value}.{process.SessionId}";
+            return $"{BuildFlavor.Profile}.{identity.User!.Value}.{process.SessionId}{DataDirectorySuffix}";
         }
     }
     private static readonly string DefaultDataDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), BuildFlavor.Profile);
     public static string DataDirectory { get; private set; } = DefaultDataDirectory;
-    internal static string DesktopMutexName => "Local\\" + BuildFlavor.Profile + ".Desktop" +
-        (string.Equals(DataDirectory, DefaultDataDirectory, StringComparison.OrdinalIgnoreCase) ? "" :
-        "." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(DataDirectory).ToUpperInvariant()))));
+    private static string DataDirectorySuffix => string.Equals(DataDirectory, DefaultDataDirectory, StringComparison.OrdinalIgnoreCase) ? "" :
+        "." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(DataDirectory).ToUpperInvariant())));
+    internal static string DesktopMutexName => "Local\\" + BuildFlavor.Profile + ".Desktop" + DataDirectorySuffix;
     private static string ConfigPath => Path.Combine(DataDirectory, "settings.json");
     private static string TokenPath => Path.Combine(DataDirectory, "google-token.bin");
 
@@ -78,7 +78,9 @@ public partial class App : Application
             Shutdown();
             return;
         }
-        mutex = new Mutex(true, "Local\\" + BuildFlavor.Profile + ".Desktop", out ownsMutex);
+        mutex = new Mutex(false, DesktopMutexName);
+        try { ownsMutex = mutex.WaitOne(0); }
+        catch (AbandonedMutexException) { ownsMutex = true; }
         if (!ownsMutex)
         {
             if (command is not null)

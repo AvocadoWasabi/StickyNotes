@@ -1259,6 +1259,7 @@ Anteckningar som visar filen stängs också. En återställningsfil finns kvar i
   <data name="Setup.Later" xml:space="preserve"><value>Konfigurera senare</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Välj en befintlig mapp i valvet.</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>Ett valv är mappen där Obsidian sparar dina anteckningar. Öppna valvet i Obsidian. Ändringarna sparas först när du väljer Använd inställningarna.</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>Spara dina ändringar och avsluta Sticky Notes via ikonen i meddelandefältet. Klicka sedan på Använd inställningarna igen.</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Stäng andra fönster för snabbinställning. Om Sticky Notes finns kvar i meddelandefältet, spara dina ändringar och avsluta appen. Klicka sedan på Använd inställningarna igen.</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>Inställningarna har sparats. Öppna Markdown Sticky Notes från Start-menyn.</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>En annan instans av Sticky Notes använder inställningarna, möjligen i meddelandefältet. Vill du be den avsluta och sedan spara ändringarna?</value></data>
 </root>

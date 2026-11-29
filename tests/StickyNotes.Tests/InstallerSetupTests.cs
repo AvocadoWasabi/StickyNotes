@@ -140,22 +140,30 @@ internal static partial class Program
             acquired.Wait();
             try
             {
-                App.SaveSetup(edit, existing);
-                throw new Exception("Expected running app to keep ownership of settings");
+                Check(App.TrySaveSetup(existing, existing) && File.ReadAllBytes(configPath).SequenceEqual(original),
+                    "manual setup: confirming unchanged settings succeeds while another instance owns the lock");
+                Check(!App.TrySaveSetup(edit, existing), "manual setup: changed settings still need exclusive access");
+                var sent = 0;
+                using var pipe = new AppCommandPipe(App.CommandPipeName, command =>
+                {
+                    if (command.Id == "exit") { Interlocked.Increment(ref sent); release.Set(); }
+                });
+                var declined = Task.Run(() => App.SaveSetupAsync(edit, existing, () => false, CancellationToken.None)).GetAwaiter().GetResult();
+                Check(!declined && sent == 0 && File.ReadAllBytes(configPath).SequenceEqual(original), "manual setup: declining exit does not write or request shutdown");
+                var completed = Task.Run(() => App.SaveSetupAsync(edit, existing, () => true, CancellationToken.None)).GetAwaiter().GetResult();
+                Check(completed && sent == 1, "manual setup: saves after the background instance exits on request");
             }
-            catch (InvalidOperationException ex) { Check(ex.Message == L10n.Text("Setup.CloseApp") && File.ReadAllBytes(configPath).SequenceEqual(original),
-                "manual setup: explains how to exit the running app without changing its settings"); }
             finally { release.Set(); running.GetAwaiter().GetResult(); }
-            App.SaveSetup(edit, existing);
             var updated = JsonSerializer.Deserialize<Settings>(File.ReadAllText(configPath))!;
             Check(updated.MainVaultName == "Work" && updated.ShowInTaskbar && updated.Language == "ja" &&
                 updated.DefaultDailyVaultId == "other" && updated.AdditionalVaults.Single().Id == "other" &&
                 updated.ObsidianNotesFolder == "." && updated.Windows.Single().Path == "note.md" &&
                 updated.RecentlyClosedWindows.Single().Daily, "manual setup: saving preserves unrelated preferences, windows and history");
-            try { App.SaveSetup(edit, existing); throw new Exception("Expected a stale settings error"); }
+            edit.ObsidianNotesFolder = null;
+            try { App.TrySaveSetup(edit, existing); throw new Exception("Expected a stale settings error"); }
             catch (InvalidOperationException) { }
             edit.ObsidianVaultFolder = Path.Combine(root, "new-vault"); edit.ObsidianVaultId = "new-id";
-            App.SaveSetup(edit, updated);
+            Check(App.TrySaveSetup(edit, updated), "manual setup: independent setup can save a vault change");
             var switched = JsonSerializer.Deserialize<Settings>(File.ReadAllText(configPath))!;
             Check(switched.ForVault(switched.Windows.Single().VaultId).ObsidianVaultFolder == vault &&
                 switched.ForVault(switched.RecentlyClosedWindows.Single().VaultId).ObsidianVaultId == "work-id",

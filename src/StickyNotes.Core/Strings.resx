@@ -1167,6 +1167,7 @@ Google Tasksは読み取り専用です。Google Tasks APIの仕様上、取得�
   <data name="Setup.Later" xml:space="preserve"><value>あとで設定する</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Vault内にある既存のフォルダを指定してください。</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>Vault（保管庫）は、Obsidianでノートをまとめているフォルダです。Obsidianで使いたい保管庫を開いてください。「この設定で使う」を押すまで変更は保存されません。</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>付箋の編集中の内容を保存し、通知領域のSticky Notesアイコンを右クリックして「終了」を選んでください。この画面に戻り「この設定で使う」をもう一度押してください。</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>ほかの簡易設定画面があれば閉じてください。通知領域に Sticky Notes が残っている場合は、編集中の内容を保存して「終了」を選び、この画面で「この設定で使う」をもう一度押してください。</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>設定を保存しました。スタートメニューから Markdown Sticky Notes を開くと、この保管庫を使えます。</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>別の Sticky Notes が設定を使用しています。画面に付箋がなくても、通知領域で動作していることがあります。背景のアプリに終了を依頼し、終了後に変更を保存しますか？</value></data>
 </root>

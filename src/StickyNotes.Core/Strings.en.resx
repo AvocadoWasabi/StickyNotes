@@ -1167,6 +1167,7 @@ Notes displaying this file will also close. A recovery file remains in deleted-n
   <data name="Setup.Later" xml:space="preserve"><value>Set up later</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Choose an existing folder inside the vault.</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>A vault is the folder where Obsidian keeps your notes. Open the vault you want to use in Obsidian. Changes are saved only when you choose Use these settings.</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>Save your edits, then right-click the Sticky Notes notification area icon and choose Exit. Return here and click Use these settings again.</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Close any other quick setup window. If Sticky Notes is still in the notification area, save your edits and choose Exit. Then select Use these settings here again.</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>Settings saved. Open Markdown Sticky Notes from the Start menu to use this vault.</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>Another Sticky Notes instance is using these settings, possibly in the notification area. Ask it to exit and save your changes once it has closed?</value></data>
 </root>

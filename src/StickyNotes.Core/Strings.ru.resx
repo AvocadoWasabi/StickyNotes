@@ -1259,6 +1259,7 @@ API Google Tasks даёт даты без запланированного вр�
   <data name="Setup.Later" xml:space="preserve"><value>Настроить позже</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Выберите существующую папку внутри хранилища.</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>Хранилище — папка с заметками Obsidian. Откройте нужное хранилище в Obsidian. Изменения сохраняются при нажатии «Применить настройки».</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>Сохраните заметки и завершите Sticky Notes через значок в области уведомлений. Вернитесь сюда и нажмите «Применить настройки».</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Закройте другие окна быстрой настройки. Если Sticky Notes остаётся в области уведомлений, сохраните заметки и завершите приложение. Затем снова нажмите «Применить настройки».</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>Настройки сохранены. Откройте Markdown Sticky Notes через меню «Пуск».</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>Другой экземпляр Sticky Notes использует настройки и может работать в области уведомлений. Запросить его завершение и затем сохранить изменения?</value></data>
 </root>

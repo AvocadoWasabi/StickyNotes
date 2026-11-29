@@ -77,30 +77,42 @@ internal sealed class ObsidianSetupWindow : Window
         relative.TextChanged += (_, _) => UpdateDestination();
         cli.TextChanged += ConnectionChanged;
         target.TextChanged += ConnectionChanged;
-        Closed += (_, _) => ResetLookup();
+        CancellationTokenSource? saving = null;
+        Closed += (_, _) => { ResetLookup(); saving?.Cancel(); };
         Loaded += OnFirstLoad;
         lookupTimer.Tick += async (_, _) => await Fetch();
-        save.Click += (_, _) => app.Safe(() =>
+        save.Click += async (_, _) =>
         {
-            if (vault is not { } found) return;
-            var folder = destination.SelectedIndex switch {
-                0 => null, 1 => ".", _ => StickyFolderPath.Normalize(relative.Text) };
-            if (destination.SelectedIndex == 2 && folder == ".")
-                throw new InvalidOperationException(L10n.Text("StickyFolder.Invalid"));
-            if (destination.SelectedIndex == 2 && !Directory.Exists(StickyFolderPath.Absolute(found.Root, folder!)))
+            if (vault is not { } found || saving is not null) return;
+            using var operation = new CancellationTokenSource();
+            saving = operation;
+            try
             {
-                status.Text = found.Name + Environment.NewLine + found.Root + Environment.NewLine + L10n.Text("Setup.Existing");
-                relative.Focus();
-                return;
+                var folder = destination.SelectedIndex switch {
+                    0 => null, 1 => ".", _ => StickyFolderPath.Normalize(relative.Text) };
+                if (destination.SelectedIndex == 2 && folder == ".")
+                    throw new InvalidOperationException(L10n.Text("StickyFolder.Invalid"));
+                if (destination.SelectedIndex == 2 && !Directory.Exists(StickyFolderPath.Absolute(found.Root, folder!)))
+                {
+                    status.Text = found.Name + Environment.NewLine + found.Root + Environment.NewLine + L10n.Text("Setup.Existing");
+                    relative.Focus();
+                    return;
+                }
+                var settings = new Settings {
+                    NotesFolder = app.Config.NotesFolder, ObsidianCli = cli.Text.Trim(), MainVaultName = found.Name,
+                    ObsidianVaultFolder = found.Root, ObsidianNotesFolder = folder,
+                    ObsidianVaultId = string.IsNullOrWhiteSpace(target.Text) ? found.Name : target.Text.Trim()
+                };
+                panel.IsEnabled = false;
+                bool ConfirmExit() => MessageBox.Show(this, L10n.Text("Setup.ExitToSave"), Title,
+                    MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
+                if (await App.SaveSetupAsync(settings, previous, ConfirmExit, operation.Token) && !operation.IsCancellationRequested)
+                    DialogResult = true;
             }
-            var settings = new Settings {
-                NotesFolder = app.Config.NotesFolder, ObsidianCli = cli.Text.Trim(), MainVaultName = found.Name,
-                ObsidianVaultFolder = found.Root, ObsidianNotesFolder = folder,
-                ObsidianVaultId = string.IsNullOrWhiteSpace(target.Text) ? found.Name : target.Text.Trim()
-            };
-            App.SaveSetup(settings, previous);
-            DialogResult = true;
-        });
+            catch (OperationCanceledException) when (operation.IsCancellationRequested) { }
+            catch (Exception ex) { if (!operation.IsCancellationRequested) status.Text = ex.Message; }
+            finally { saving = null; panel.IsEnabled = true; }
+        };
     }
 
     private async void OnFirstLoad(object sender, RoutedEventArgs args)

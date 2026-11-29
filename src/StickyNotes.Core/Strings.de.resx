@@ -1259,6 +1259,7 @@ Notizen mit dieser Datei werden ebenfalls geschlossen. Eine Wiederherstellungsda
   <data name="Setup.Later" xml:space="preserve"><value>Später einrichten</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>Wählen Sie einen vorhandenen Ordner im Vault.</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>Ein Vault ist der Ordner, in dem Obsidian Ihre Notizen speichert. Öffnen Sie den gewünschten Vault in Obsidian. Änderungen werden erst mit „Einstellungen übernehmen“ gespeichert.</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>Speichern Sie Ihre Änderungen und beenden Sie Sticky Notes über das Symbol im Infobereich. Klicken Sie hier erneut auf „Einstellungen übernehmen“.</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>Schließen Sie weitere Fenster der Schnelleinrichtung. Falls Sticky Notes im Infobereich aktiv ist, speichern Sie Ihre Notizen und beenden Sie die App. Klicken Sie hier erneut auf „Einstellungen übernehmen“.</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>Einstellungen gespeichert. Öffnen Sie Markdown Sticky Notes über das Startmenü.</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>Eine andere Sticky-Notes-Instanz verwendet diese Einstellungen, möglicherweise im Infobereich. Soll sie zum Beenden aufgefordert werden, damit die Änderungen anschließend gespeichert werden können?</value></data>
 </root>

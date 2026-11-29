@@ -1259,6 +1259,7 @@ Google Tasks 為唯讀。Google Tasks API 的規格僅提供日期，無法取�
   <data name="Setup.Later" xml:space="preserve"><value>稍後設定</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>請選取儲存庫內現有的資料夾。</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>儲存庫是 Obsidian 存放筆記的資料夾。請開啟要使用的儲存庫。按「使用這些設定」才會儲存。</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>請儲存便利貼，在通知區域的 Sticky Notes 圖示按右鍵並結束程式，再回來按「使用這些設定」。</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>請關閉其他簡易設定視窗。若通知區域仍有 Sticky Notes，請儲存並結束程式，再回到這裡按「使用這些設定」。</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>已儲存設定。從開始功能表開啟 Markdown Sticky Notes 即可使用此儲存庫。</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>另一個 Sticky Notes 正在使用這些設定，可能在通知區域執行。要請它結束，並在結束後儲存變更嗎？</value></data>
 </root>

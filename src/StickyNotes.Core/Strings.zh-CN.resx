@@ -1167,6 +1167,7 @@ Google Tasks 为只读。Google Tasks API 的规格仅提供日期，无法获�
   <data name="Setup.Later" xml:space="preserve"><value>稍后设置</value></data>
   <data name="Setup.Existing" xml:space="preserve"><value>请选择仓库内已有的文件夹。</value></data>
   <data name="Setup.Guide" xml:space="preserve"><value>仓库是 Obsidian 存放笔记的文件夹。请在 Obsidian 中打开要使用的仓库。点击“使用这些设置”才会保存更改。</value></data>
-  <data name="Setup.CloseApp" xml:space="preserve"><value>请保存便签，右键点击通知区域的 Sticky Notes 图标并退出，再返回此窗口点击“使用这些设置”。</value></data>
+  <data name="Setup.CloseApp" xml:space="preserve"><value>请关闭其他简易设置窗口。如通知区域中仍有 Sticky Notes，请保存便签并退出，然后在此窗口再次点击“使用这些设置”。</value></data>
   <data name="Setup.Saved" xml:space="preserve"><value>设置已保存。从开始菜单打开 Markdown Sticky Notes 即可使用此仓库。</value></data>
+  <data name="Setup.ExitToSave" xml:space="preserve"><value>另一个 Sticky Notes 实例正在使用这些设置，可能在通知区域运行。是否请求其退出，并在退出后保存更改？</value></data>
 </root>

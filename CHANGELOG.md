@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- You can confirm unchanged settings while the app is running. If another instance is using the settings when you make changes, choose Yes to request a normal exit. Setup saves once that instance closes.
+
 - Quick setup automatically checks the vault after connection edits and retries failed connections. The manual check button has been removed.
 
 - Quick setup now shows connection and note location fields together in a single form.
