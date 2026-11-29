@@ -9,7 +9,7 @@
 适用于 Windows 10 / 11（x64），无需管理员权限或单独安装 .NET。
 
 1. 从 [Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) 下载 **StickyNotes-win-x64.zip**；`Source code` 用于开发。
-2. 全部解压，运行 `Install.cmd`。 首次安装时请选择一个可写的空文件夹。更新时请选择原安装文件夹。
+2. 全部解压，运行 `Install.cmd`。 首次安装时请选择一个可写的空文件夹。更新时请选择原安装文件夹。输入完整安装路径，或点击 **+** 从文件夹树中选择，然后点击 **Install**。
 3. 从开始菜单启动 **Markdown Sticky Notes**。
 
 免安装使用时，在解压目录运行 `StickyNotes.exe`，请保留整个目录。应用未签名，Windows 可能提示确认。不会注册自动启动。

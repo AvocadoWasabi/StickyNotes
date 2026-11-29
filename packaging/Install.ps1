@@ -16,22 +16,83 @@ $shell = New-Object -ComObject WScript.Shell
 $shortcutPath = Join-Path $StartMenuDirectory "$appName.lnk"
 if ($ChooseDirectory) {
     Add-Type -AssemblyName System.Windows.Forms
-    $picker = New-Object System.Windows.Forms.FolderBrowserDialog
+    Add-Type -AssemblyName System.Drawing
+    if (Test-Path -LiteralPath $shortcutPath -PathType Leaf) {
+        $previousExe = $shell.CreateShortcut($shortcutPath).TargetPath
+        if ($previousExe -and (Test-Path -LiteralPath $previousExe -PathType Leaf)) {
+            $InstallDirectory = Split-Path -LiteralPath $previousExe
+        }
+    }
+
+    $form = New-Object System.Windows.Forms.Form
     try {
-        $picker.Description = "Choose an empty folder for $appName, or select its existing installation to update it."
-        if (Test-Path -LiteralPath $shortcutPath -PathType Leaf) {
-            $previousExe = $shell.CreateShortcut($shortcutPath).TargetPath
-            if ($previousExe -and (Test-Path -LiteralPath $previousExe -PathType Leaf)) {
-                $InstallDirectory = Split-Path -LiteralPath $previousExe
+        $form.Text = "$appName - Setup"
+        $form.FormBorderStyle = 'FixedDialog'
+        $form.StartPosition = 'CenterScreen'
+        $form.MinimizeBox = $false
+        $form.MaximizeBox = $false
+        $form.ClientSize = [Drawing.Size]::new(550, 126)
+        $form.AutoScaleMode = 'Font'
+
+        $label = New-Object System.Windows.Forms.Label
+        $label.Text = 'Installation folder (enter a full path or browse with +)'
+        $label.AutoSize = $true
+        $label.Location = [Drawing.Point]::new(12, 15)
+
+        $pathBox = New-Object System.Windows.Forms.TextBox
+        $pathBox.AccessibleName = 'Installation folder'
+        $pathBox.SetBounds(12, 42, 482, 24)
+        $pathBox.Text = $InstallDirectory
+
+        $browse = New-Object System.Windows.Forms.Button
+        $browse.Text = '+'
+        $browse.AccessibleName = 'Browse for folder'
+        $browse.SetBounds(502, 40, 36, 25)
+        $browse.Add_Click({
+            $picker = New-Object System.Windows.Forms.FolderBrowserDialog
+            try {
+                $picker.Description = "Select the installation folder for $appName."
+                $typed = $pathBox.Text.Trim().Trim('"')
+                if ([IO.Directory]::Exists($typed)) { $picker.SelectedPath = $typed }
+                if ($picker.ShowDialog($form) -eq [System.Windows.Forms.DialogResult]::OK) {
+                    $pathBox.Text = $picker.SelectedPath
+                }
+            } finally {
+                $picker.Dispose()
             }
-        }
-        if (Test-Path -LiteralPath $InstallDirectory -PathType Container) {
-            $picker.SelectedPath = $InstallDirectory
-        }
-        if ($picker.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
-        $InstallDirectory = $picker.SelectedPath
+        })
+
+        $install = New-Object System.Windows.Forms.Button
+        $install.Text = 'Install'
+        $install.SetBounds(374, 86, 78, 28)
+        $install.Add_Click({
+            $typed = $pathBox.Text.Trim().Trim('"')
+            try {
+                $fullPath = [IO.Path]::GetFullPath($typed)
+            } catch {
+                $fullPath = $null
+            }
+            if (-not $fullPath -or $typed -notmatch '^(?:[A-Za-z]:[\\/]|\\\\[^\\/]+\\[^\\/]+)' -or
+                $fullPath.StartsWith('\\.\') -or $fullPath.StartsWith('\\?\') -or $typed -match '[?*]') {
+                [void][System.Windows.Forms.MessageBox]::Show($form, 'Enter a full folder path, such as D:\Apps\StickyNotes.')
+                [void]$pathBox.Focus()
+                return
+            }
+            $pathBox.Text = $fullPath
+            $form.DialogResult = 'OK'
+        })
+        $cancel = New-Object System.Windows.Forms.Button
+        $cancel.Text = 'Cancel'
+        $cancel.DialogResult = 'Cancel'
+        $cancel.SetBounds(460, 86, 78, 28)
+        $form.Controls.AddRange(@($label, $pathBox, $browse, $install, $cancel))
+        $form.AcceptButton = $install
+        $form.CancelButton = $cancel
+        $form.ActiveControl = $pathBox
+        if ($form.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
+        $InstallDirectory = $pathBox.Text
     } finally {
-        $picker.Dispose()
+        $form.Dispose()
     }
 }
 $targetDirectory = [IO.Path]::GetFullPath($InstallDirectory)
