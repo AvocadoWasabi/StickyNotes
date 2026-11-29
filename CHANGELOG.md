@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- If Sticky Notes is running from the installation folder, save your edits, close all open sticky notes and choose Exit from its notification area icon. Click Retry in the installer to continue updating the same folder.
+
 - Initial setup detects the vault automatically so you can confirm it without entering a path or ID.
 
 - Configure the main Obsidian vault and sticky-note folder after installation, or open the regular settings window for an existing configuration.

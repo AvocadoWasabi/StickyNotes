@@ -63,6 +63,8 @@ Use `… → Create & open` to create or open Markdown. Click the body / press `
 
 **Update:** save edits, exit from the notification area, extract the new ZIP into a different folder and run `Install.cmd`. Notes, settings and backups are stored separately from the installed app.
 
+If Sticky Notes is running from the installation folder, save your edits, close all open sticky notes and choose Exit from its notification area icon. Click Retry in the installer to continue updating the same folder.
+
 **From v0.0.6 or earlier:** settings without a CLI selection now enable CLI. Disable it and save to keep using local mode; files do not migrate automatically. Custom daily patterns from v0.0.1 may need manual correction.
 
 | Data | Location |

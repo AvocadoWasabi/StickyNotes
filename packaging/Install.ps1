@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$InstallDirectory,
     [string]$StartMenuDirectory,
     [switch]$Preview,
@@ -110,8 +110,23 @@ if ((Test-Path -LiteralPath $targetDirectory -PathType Container) -and
     (Get-ChildItem -LiteralPath $targetDirectory -Force | Select-Object -First 1)) {
     throw 'Choose an empty folder or an existing Sticky Notes installation.'
 }
-$running = Get-Process StickyNotes -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $targetExe }
-if ($running) { throw 'Exit Sticky Notes from the notification area, then run Install.cmd again.' }
+while (Get-Process StickyNotes -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $targetExe }) {
+    if (-not $ChooseDirectory) { throw 'Save your edits and close all open sticky notes. Exit Sticky Notes from the notification area, then retry the installation.' }
+    $message = switch ([Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName) {
+        'ja' { '開いている付箋をすべて閉じてください。編集中の付箋は先に保存してください。
+
+次に、タスクバーの通知領域で Sticky Notes アイコンを右クリックし、「終了」を選んでから「再試行」を押してください。' }
+        'zh' { '请关闭所有打开的便签。如有正在编辑的内容，请先保存。
+
+然后右键点击任务栏通知区域的 Sticky Notes 图标，退出应用后点击“重试”。' }
+        default { 'Please close all open sticky notes. Save any edits before closing them.
+
+Then right-click the Sticky Notes icon in the taskbar notification area, choose Exit and click Retry.' }
+    }
+    $answer = [System.Windows.Forms.MessageBox]::Show(
+        "$message`r`n`r`n$targetDirectory", $appName, 'RetryCancel', 'Information')
+    if ($answer -ne [System.Windows.Forms.DialogResult]::Retry) { return }
+}
 New-Item -ItemType Directory -Path $targetDirectory -Force | Out-Null
 if ($sourceDirectory.TrimEnd('\') -ne $targetDirectory.TrimEnd('\')) {
     Get-ChildItem -LiteralPath $sourceDirectory | Copy-Item -Destination $targetDirectory -Recurse -Force
