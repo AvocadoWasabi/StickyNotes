@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- Quick setup now shows connection and note location fields together in a single form.
+
 - Open quick setup directly from the installer without reinstalling. On-screen instructions now guide first-time installation and Obsidian connection.
 
 - If Sticky Notes is running from the installation folder, save your edits, close all open sticky notes and choose Exit from its notification area icon. Click Retry in the installer to continue updating the same folder.

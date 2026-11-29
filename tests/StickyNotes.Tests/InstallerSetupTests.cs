@@ -33,29 +33,27 @@ internal static partial class Program
                 var target = inputs[1];
                 var choice = controls.OfType<ComboBox>().Single();
                 void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                var options = controls.OfType<Expander>().Single();
+                Check(!controls.OfType<Expander>().Any() && inputs.All(t => t.Visibility == Visibility.Visible),
+                    "installer: setup fields are displayed without an expander");
                 window.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
-                Check(!options.IsExpanded && !fetch.IsEnabled && !save.IsEnabled, "installer: first display looks up the vault with advanced fields collapsed");
+                Check(!inputs.Last().IsEnabled && !fetch.IsEnabled && !save.IsEnabled, "installer: first display looks up the vault before enabling save");
                 if (mode == 0)
                 {
                     response.SetResult(envelope);
                     WaitFor(() => save.IsEnabled, "installer: automatic lookup enables confirmation without input");
-                    Check(!options.IsExpanded && fetch.Visibility == Visibility.Collapsed && !File.Exists(path),
+                    Check(fetch.Visibility == Visibility.Visible && !inputs.Last().IsEnabled && !File.Exists(path),
                         "installer: default vault only needs confirmation");
                 }
                 else
                 {
-                    options.IsExpanded = true;
                     target.Text = "changed";
                     response.SetResult(envelope);
                     Check(!save.IsEnabled && !File.Exists(path), "installer: changing the target invalidates the pending lookup");
                     response = new TaskCompletionSource<string>();
                     Click(fetch);
-                    options.IsExpanded = false;
                     response.SetException(new IOException("offline"));
                     WaitFor(() => fetch.IsEnabled, "installer: failed lookup allows retry");
                     Check(!save.IsEnabled && fetch.Visibility == Visibility.Visible && controls.OfType<TextBlock>().Any(t => t.Text.Contains("offline")), "installer: connection error and retry are visible");
-                    options.IsExpanded = true;
                     target.Text = mode == 2 ? "explicit-id" : "";
                     response = new TaskCompletionSource<string>();
                     Click(fetch);
@@ -72,11 +70,10 @@ internal static partial class Program
                 choice.SelectedIndex = mode;
                 if (mode == 2)
                 {
+                    Check(inputs.Last().IsEnabled, "installer: custom folder selection enables its path field");
                     inputs.Last().Text = "Work/Sticky";
-                    options.IsExpanded = false;
                     Check(controls.OfType<TextBlock>().Any(t => t.Text == L10n.Format("StickyFolder.Current", "Work/Sticky")),
-                        "installer: collapsed form identifies the selected custom folder");
-                    options.IsExpanded = true;
+                        "installer: form identifies the selected custom folder");
                     Click(save);
                     Check(!Directory.Exists(vault) && !File.Exists(path), "installer: a missing custom folder can be corrected without creating files");
                     Directory.CreateDirectory(Path.Combine(vault, "Work", "Sticky"));
