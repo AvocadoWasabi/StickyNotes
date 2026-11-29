@@ -1,4 +1,5 @@
 using System.Threading;
+using System.Windows.Threading;
 using Microsoft.Win32;
 
 namespace StickyNotes;
@@ -11,7 +12,7 @@ internal sealed class ObsidianSetupWindow : Window
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap };
     private readonly ComboBox destination = new();
     private readonly Button save = new() { Content = L10n.Text("Setup.Save"), IsEnabled = false };
-    private readonly Button detect = new() { Content = L10n.Text("Setup.Check") };
+    private readonly DispatcherTimer lookupTimer = new();
     private readonly DockPanel folderRow;
     private CancellationTokenSource? lookup;
     private (string Root, string Name)? vault;
@@ -60,7 +61,6 @@ internal sealed class ObsidianSetupWindow : Window
         panel.Children.Add(folderRow);
         var actions = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0) };
         actions.Children.Add(new Button { Content = L10n.Text("Setup.Later"), IsCancel = true });
-        actions.Children.Add(detect);
         actions.Children.Add(save);
         panel.Children.Add(actions);
         void UpdateDestination()
@@ -75,11 +75,11 @@ internal sealed class ObsidianSetupWindow : Window
         }
         destination.SelectionChanged += (_, _) => UpdateDestination();
         relative.TextChanged += (_, _) => UpdateDestination();
-        cli.TextChanged += (_, _) => ResetLookup();
-        target.TextChanged += (_, _) => ResetLookup();
+        cli.TextChanged += ConnectionChanged;
+        target.TextChanged += ConnectionChanged;
         Closed += (_, _) => ResetLookup();
         Loaded += OnFirstLoad;
-        detect.Click += async (_, _) => await Fetch();
+        lookupTimer.Tick += async (_, _) => await Fetch();
         save.Click += (_, _) => app.Safe(() =>
         {
             if (vault is not { } found) return;
@@ -121,14 +121,27 @@ internal sealed class ObsidianSetupWindow : Window
 
     private void ResetLookup()
     {
-        lookup?.Cancel();
+        lookupTimer.Stop();
+        var pending = lookup;
         lookup = null;
+        pending?.Cancel();
         vault = null;
         status.Text = "";
-        detect.IsEnabled = true;
         destination.IsEnabled = save.IsEnabled = false;
         destination.SelectedIndex = 0;
         relative.Clear();
+    }
+
+    private void ConnectionChanged(object sender, TextChangedEventArgs e)
+    {
+        ResetLookup();
+        ScheduleLookup(TimeSpan.FromMilliseconds(500));
+    }
+
+    private void ScheduleLookup(TimeSpan delay)
+    {
+        lookupTimer.Interval = delay;
+        lookupTimer.Start();
     }
 
     private async Task Fetch()
@@ -136,7 +149,6 @@ internal sealed class ObsidianSetupWindow : Window
         ResetLookup();
         using var request = new CancellationTokenSource();
         lookup = request;
-        detect.IsEnabled = false;
         status.Text = L10n.Text("Vault.DiscoveryPending");
         try
         {
@@ -155,11 +167,15 @@ internal sealed class ObsidianSetupWindow : Window
         }
         catch (Exception ex)
         {
-            if (lookup == request) status.Text = L10n.Text("Setup.RetryHelp") + Environment.NewLine + ex.Message;
+            if (lookup == request)
+            {
+                status.Text = L10n.Text("Setup.RetryHelp") + Environment.NewLine + ex.Message;
+                ScheduleLookup(TimeSpan.FromSeconds(3));
+            }
         }
         finally
         {
-            if (lookup == request) { lookup = null; detect.IsEnabled = true; }
+            if (lookup == request) lookup = null;
         }
     }
 }

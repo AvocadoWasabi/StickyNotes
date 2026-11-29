@@ -16,6 +16,7 @@ internal static partial class Program
         var dataDirectory = typeof(App).GetProperty(nameof(App.DataDirectory))!;
         var vault = Path.Combine(root, "setup-vault");
         var envelope = "STICKY_TASKS_PREVIEW:" + JsonSerializer.Serialize(new { root = vault, name = "My Vault" });
+        List<string>? closedTargets = null;
         try
         {
             foreach (var mode in new[] { -1, 0, 1, 2 })
@@ -24,10 +25,16 @@ internal static partial class Program
                 dataDirectory.SetValue(null, directory);
                 var path = Path.Combine(directory, "settings.json");
                 var response = new TaskCompletionSource<string>();
-                app.NoteSources = settings => new NoteSource(settings, true, (_, _, _) => response.Task);
+                var targets = new List<string>();
+                app.NoteSources = settings => new NoteSource(settings, true, (_, _, _) =>
+                {
+                    targets.Add(settings.ObsidianVaultId);
+                    return response.Task;
+                });
                 var window = new ObsidianSetupWindow(app);
                 var controls = LogicalDescendants(window).ToArray();
-                var fetch = controls.OfType<Button>().Single(b => Equals(b.Content, L10n.Text("Setup.Check")));
+                Check(controls.OfType<Button>().Count(b => !Equals(b.Content, "+")) == 2,
+                    "installer: the only actions besides browsing are save and set up later");
                 var save = controls.OfType<Button>().Single(b => Equals(b.Content, L10n.Text("Setup.Save")));
                 var inputs = controls.OfType<TextBox>().ToArray();
                 var target = inputs[1];
@@ -36,37 +43,49 @@ internal static partial class Program
                 Check(!controls.OfType<Expander>().Any() && inputs.All(t => t.Visibility == Visibility.Visible),
                     "installer: setup fields are displayed without an expander");
                 window.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
-                Check(!inputs.Last().IsEnabled && !fetch.IsEnabled && !save.IsEnabled, "installer: first display looks up the vault before enabling save");
+                Check(!inputs.Last().IsEnabled && targets.Count == 1 && !save.IsEnabled, "installer: first display looks up the vault before enabling save");
                 if (mode == 0)
                 {
                     response.SetResult(envelope);
                     WaitFor(() => save.IsEnabled, "installer: automatic lookup enables confirmation without input");
-                    Check(fetch.Visibility == Visibility.Visible && !inputs.Last().IsEnabled && !File.Exists(path),
+                    Check(!inputs.Last().IsEnabled && !File.Exists(path),
                         "installer: default vault only needs confirmation");
                 }
                 else
                 {
+                    inputs[0].Text += " ";
+                    target.Text = "unfinished";
                     target.Text = "changed";
                     response.SetResult(envelope);
                     Check(!save.IsEnabled && !File.Exists(path), "installer: changing the target invalidates the pending lookup");
                     response = new TaskCompletionSource<string>();
-                    Click(fetch);
+                    WaitFor(() => targets.Count == 2, "installer: a burst of edits triggers one automatic lookup");
+                    Check(targets.Last() == "changed", "installer: lookup uses the final name");
                     response.SetException(new IOException("offline"));
-                    WaitFor(() => fetch.IsEnabled, "installer: failed lookup allows retry");
-                    Check(!save.IsEnabled && fetch.Visibility == Visibility.Visible && controls.OfType<TextBlock>().Any(t => t.Text.Contains("offline")), "installer: connection error and retry are visible");
-                    target.Text = mode == 2 ? "explicit-id" : "";
+                    WaitFor(() => !save.IsEnabled && controls.OfType<TextBlock>().Any(t => t.Text.Contains("offline")),
+                        "installer: failed lookup explains the automatic retry");
+                    if (mode < 0)
+                    {
+                        window.Close();
+                        closedTargets = targets;
+                        Check(!File.Exists(path), "installer: closing during retry leaves settings untouched");
+                        continue;
+                    }
+                    if (mode == 2) target.Text = "explicit-id";
+                    else inputs[0].Text = inputs[0].Text.Trim();
                     response = new TaskCompletionSource<string>();
-                    Click(fetch);
+                    WaitFor(() => targets.Count == 3, "installer: CLI or target edits automatically verify the connection");
+                    if (mode == 1)
+                    {
+                        response.SetException(new IOException("still offline"));
+                        WaitFor(() => controls.OfType<TextBlock>().Any(t => t.Text.Contains("still offline")), "installer: second failure is visible");
+                        response = new TaskCompletionSource<string>();
+                        WaitFor(() => targets.Count == 4, "installer: retries automatically with no user input");
+                    }
                     response.SetResult(envelope);
                     WaitFor(() => save.IsEnabled, "installer: confirmed vault enables save");
                 }
                 Check(!File.Exists(path) && !Directory.Exists(vault), "installer: lookup is read-only");
-                if (mode < 0)
-                {
-                    window.Close();
-                    Check(!File.Exists(path), "installer: closing discards settings");
-                    continue;
-                }
                 choice.SelectedIndex = mode;
                 if (mode == 2)
                 {
@@ -82,7 +101,7 @@ internal static partial class Program
                 window.ShowDialog();
                 var saved = JsonSerializer.Deserialize<Settings>(File.ReadAllText(path))!;
                 Check(saved.MainVaultName == "My Vault" && saved.ObsidianVaultFolder == vault &&
-                    saved.DefaultDailyVaultId == Settings.MainVaultId && saved.ObsidianVaultId == (mode == 2 ? "explicit-id" : "My Vault") &&
+                    saved.DefaultDailyVaultId == Settings.MainVaultId && saved.ObsidianVaultId == (mode == 2 ? "explicit-id" : mode == 1 ? "changed" : "My Vault") &&
                     saved.ObsidianNotesFolder == (mode == 0 ? null : mode == 1 ? "." : "Work/Sticky"),
                     "installer: persists confirmed main vault and folder choice " + mode);
                 var before = File.ReadAllBytes(path);
@@ -90,6 +109,7 @@ internal static partial class Program
                 Check(File.ReadAllBytes(path).SequenceEqual(before) && (!Directory.Exists(vault) || !Directory.EnumerateFiles(vault, "*", SearchOption.AllDirectories).Any()),
                     "installer: protects existing profile and vault contents");
             }
+            Check(closedTargets?.Count == 2, "installer: closing cancels scheduled retries");
             var existing = new Settings {
                 MainVaultName = "Work", ObsidianVaultId = "work-id", ObsidianVaultFolder = vault,
                 ObsidianNotesFolder = "Work/Sticky", ShowInTaskbar = true, Language = "ja",

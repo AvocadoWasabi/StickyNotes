@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- Quick setup automatically checks the vault after connection edits and retries failed connections. The manual check button has been removed.
+
 - Quick setup now shows connection and note location fields together in a single form.
 
 - Open quick setup directly from the installer without reinstalling. On-screen instructions now guide first-time installation and Obsidian connection.

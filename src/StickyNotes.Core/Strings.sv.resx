@@ -1252,8 +1252,7 @@ Anteckningar som visar filen stängs också. En återställningsfil finns kvar i
   <data name="Setup.Title" xml:space="preserve"><value>Snabbinställning för Obsidian</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>Bekräfta valvet nedan. Nya anteckningar sparas på Obsidians standardplats.</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>Ändra valv eller anteckningsmapp</value></data>
-  <data name="Setup.Check" xml:space="preserve"><value>Kontrollera valv</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>Aktivera kommandoradsgränssnittet under Inställningar → Allmänt i Obsidian. Låt valvet vara öppet och klicka på Kontrollera valv.</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>Aktivera kommandoradsgränssnittet under Inställningar → Allmänt i Obsidian och öppna valvet. Anslutningen kontrolleras igen automatiskt.</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>Valvets rot</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>Mapp i valvet</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>Använd inställningarna</value></data>

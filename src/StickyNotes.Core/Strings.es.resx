@@ -1252,8 +1252,7 @@ También se cerrarán las notas que lo muestran. Quedará un archivo de recupera
   <data name="Setup.Title" xml:space="preserve"><value>Configuración rápida de Obsidian</value></data>
   <data name="Setup.Help" xml:space="preserve"><value>Confirma la bóveda que aparece abajo. Las notas nuevas usan la ubicación predeterminada de Obsidian.</value></data>
   <data name="Setup.Options" xml:space="preserve"><value>Cambiar la bóveda o la carpeta de notas</value></data>
-  <data name="Setup.Check" xml:space="preserve"><value>Comprobar bóveda</value></data>
-  <data name="Setup.RetryHelp" xml:space="preserve"><value>En Obsidian, activa la interfaz de línea de comandos en Ajustes → General. Deja abierta la bóveda y pulsa «Comprobar bóveda».</value></data>
+  <data name="Setup.RetryHelp" xml:space="preserve"><value>Activa la interfaz de línea de comandos en Ajustes → General de Obsidian y abre la bóveda. La conexión se comprobará de nuevo automáticamente.</value></data>
   <data name="Setup.Root" xml:space="preserve"><value>Raíz de la bóveda</value></data>
   <data name="Setup.Subfolder" xml:space="preserve"><value>Carpeta dentro de la bóveda</value></data>
   <data name="Setup.Save" xml:space="preserve"><value>Usar esta configuración</value></data>
