@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- Configure the main Obsidian vault and sticky-note folder after installation, or open the regular settings window for an existing configuration.
+
 - Enter the full installation path in `Install.cmd`, or click **+** to browse the folder tree. For updates, the path field shows the existing installation when its Start menu shortcut is available.
 
 - Add **… → Move checked tasks to end**, which moves checked tasks to the end of each checklist while keeping their order, children, blank lines and ordered-list numbers. Reading mode saves immediately with backup and conflict checks; while editing, only the draft changes as one Undo step.

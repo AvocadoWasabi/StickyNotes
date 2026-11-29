@@ -1249,4 +1249,11 @@ Google Tasks 為唯讀。Google Tasks API 的規格僅提供日期，無法取�
   <data name="TaskReorder.None" xml:space="preserve">
     <value>沒有可移動的已完成任務（會改變Markdown結構的清單不作修改）</value>
   </data>
+  <data name="Setup.Title" xml:space="preserve"><value>設定 Obsidian 連線</value></data>
+  <data name="Setup.Help" xml:space="preserve"><value>請在 Obsidian 啟用 CLI 並開啟儲存庫。將名稱或 ID 留白即可取得 Obsidian 選定的儲存庫。</value></data>
+  <data name="Setup.Root" xml:space="preserve"><value>儲存庫根目錄</value></data>
+  <data name="Setup.Subfolder" xml:space="preserve"><value>儲存庫內的指定資料夾</value></data>
+  <data name="Setup.Save" xml:space="preserve"><value>使用這些設定</value></data>
+  <data name="Setup.Later" xml:space="preserve"><value>稍後設定</value></data>
+  <data name="Setup.Existing" xml:space="preserve"><value>請選取儲存庫內現有的資料夾。</value></data>
 </root>

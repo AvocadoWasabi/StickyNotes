@@ -1249,4 +1249,11 @@ Google Tasks API는 날짜만 제공하며 예약 시각은 가져올 수 없습
   <data name="TaskReorder.None" xml:space="preserve">
     <value>이동할 수 있는 완료 작업이 없습니다(Markdown 구조가 바뀌는 목록은 변경하지 않습니다)</value>
   </data>
+  <data name="Setup.Title" xml:space="preserve"><value>Obsidian 연결 설정</value></data>
+  <data name="Setup.Help" xml:space="preserve"><value>Obsidian에서 CLI를 활성화하고 보관함을 여세요. 이름 또는 ID를 비워 두면 Obsidian이 선택한 보관함을 가져옵니다.</value></data>
+  <data name="Setup.Root" xml:space="preserve"><value>보관함 루트</value></data>
+  <data name="Setup.Subfolder" xml:space="preserve"><value>보관함 안의 지정 폴더</value></data>
+  <data name="Setup.Save" xml:space="preserve"><value>이 설정 사용</value></data>
+  <data name="Setup.Later" xml:space="preserve"><value>나중에 설정</value></data>
+  <data name="Setup.Existing" xml:space="preserve"><value>보관함 안에 있는 기존 폴더를 선택하세요.</value></data>
 </root>

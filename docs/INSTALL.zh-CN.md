@@ -12,6 +12,8 @@
 2. 全部解压，运行 `Install.cmd`。 首次安装时请选择一个可写的空文件夹。更新时请选择原安装文件夹。输入完整安装路径，或点击 **+** 从文件夹树中选择，然后点击 **Install**。
 3. 从开始菜单启动 **Markdown Sticky Notes**。
 
+安装完成后，选择 **Set up Obsidian** 可设置主仓库（也用作日记的默认仓库）。在 Obsidian 中启用 CLI 并打开仓库。输入名称或 ID 获取仓库，留空则获取 Obsidian 选定的仓库。核对显示的名称和路径，选择 Obsidian 默认位置、仓库根目录或仓库内已有文件夹的相对路径，然后点击 **使用这些设置**。选择 **Set up later** 可跳过。如果已有配置，点击 **Open current settings** 即可打开常规设置。
+
 免安装使用时，在解压目录运行 `StickyNotes.exe`，请保留整个目录。应用未签名，Windows 可能提示确认。不会注册自动启动。
 
 本文档适用于v0.0.11。多 Vault、Tasks 8.2.2支持及九种 UI 语言见[更新日志](../CHANGELOG.zh-CN.md#v0-0-11)。

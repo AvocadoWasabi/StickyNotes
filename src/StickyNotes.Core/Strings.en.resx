@@ -1157,4 +1157,11 @@ Notes displaying this file will also close. A recovery file remains in deleted-n
   <data name="TaskReorder.None" xml:space="preserve">
     <value>No checked tasks can be moved (lists whose Markdown structure would change are left unchanged)</value>
   </data>
+  <data name="Setup.Title" xml:space="preserve"><value>Set up Obsidian</value></data>
+  <data name="Setup.Help" xml:space="preserve"><value>Enable the CLI in Obsidian and open your vault. Leave the name / ID blank to fetch the vault selected by Obsidian.</value></data>
+  <data name="Setup.Root" xml:space="preserve"><value>Vault root</value></data>
+  <data name="Setup.Subfolder" xml:space="preserve"><value>Folder inside the vault</value></data>
+  <data name="Setup.Save" xml:space="preserve"><value>Use these settings</value></data>
+  <data name="Setup.Later" xml:space="preserve"><value>Set up later</value></data>
+  <data name="Setup.Existing" xml:space="preserve"><value>Choose an existing folder inside the vault.</value></data>
 </root>

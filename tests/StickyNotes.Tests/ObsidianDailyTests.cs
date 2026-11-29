@@ -73,6 +73,7 @@ internal static partial class Program
         Throws<InvalidOperationException>(() => ObsidianTasksClient.ParseEnvelope("=> STICKY_TASKS_PREVIEW:{\"error\":\"STICKY_DAILY_DISABLED\"}"), "Native daily: disabled core plugin is an explicit error");
         NativeDailySettingsUiTests(root);
         VaultFolderDiscoveryTests(root);
+        InstallerSetupTests(root);
         NativeDailyWindowTests(root);
     }
 

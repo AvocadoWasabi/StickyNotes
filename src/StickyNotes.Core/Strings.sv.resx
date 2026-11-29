@@ -1249,4 +1249,11 @@ Anteckningar som visar filen stängs också. En återställningsfil finns kvar i
   <data name="TaskReorder.None" xml:space="preserve">
     <value>Inga klara uppgifter kan flyttas (listor vars Markdown-struktur skulle ändras lämnas oförändrade)</value>
   </data>
+  <data name="Setup.Title" xml:space="preserve"><value>Konfigurera Obsidian</value></data>
+  <data name="Setup.Help" xml:space="preserve"><value>Aktivera CLI i Obsidian och öppna ditt valv. Lämna namn eller ID tomt för att hämta valvet som Obsidian har valt.</value></data>
+  <data name="Setup.Root" xml:space="preserve"><value>Valvets rot</value></data>
+  <data name="Setup.Subfolder" xml:space="preserve"><value>Mapp i valvet</value></data>
+  <data name="Setup.Save" xml:space="preserve"><value>Använd inställningarna</value></data>
+  <data name="Setup.Later" xml:space="preserve"><value>Konfigurera senare</value></data>
+  <data name="Setup.Existing" xml:space="preserve"><value>Välj en befintlig mapp i valvet.</value></data>
 </root>

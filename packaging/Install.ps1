@@ -124,3 +124,37 @@ $shortcut.IconLocation = "$targetExe,0"
 $shortcut.Save()
 Write-Host "Installed. Open $appName from the Start menu."
 Write-Host "Location: $targetDirectory"
+if ($ChooseDirectory) {
+    $profileFolder = if ($Preview) { 'StickyNotes-TasksPreview' } else { 'StickyNotes' }
+    $settingsExist = Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA "$profileFolder/settings.json")
+    $done = New-Object System.Windows.Forms.Form
+    try {
+        $done.Text = "$appName - Installation complete"
+        $done.FormBorderStyle = 'FixedDialog'
+        $done.StartPosition = 'CenterScreen'
+        $done.MaximizeBox = $false
+        $done.MinimizeBox = $false
+        $done.ClientSize = [Drawing.Size]::new(430, 100)
+        $label = New-Object System.Windows.Forms.Label
+        $label.Text = if ($settingsExist) { 'Installed. Your existing settings have been kept.' } else { 'Installed. You can now configure your Obsidian vault.' }
+        $label.SetBounds(12, 12, 406, 30)
+        $open = New-Object System.Windows.Forms.Button
+        $open.Text = if ($settingsExist) { 'Open current settings' } else { 'Set up Obsidian' }
+        $open.DialogResult = 'OK'
+        $open.SetBounds(110, 54, 160, 32)
+        $later = New-Object System.Windows.Forms.Button
+        $later.Text = if ($settingsExist) { 'Close' } else { 'Set up later' }
+        $later.DialogResult = 'Cancel'
+        $later.SetBounds(278, 54, 140, 32)
+        $done.Controls.AddRange(@($label, $open, $later))
+        $done.AcceptButton = $open
+        $done.CancelButton = $later
+        if ($done.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
+            try {
+                Start-Process -FilePath $targetExe -WorkingDirectory $targetDirectory -ArgumentList '--setup-obsidian'
+            } catch {
+                [void][System.Windows.Forms.MessageBox]::Show("Installation completed. Could not open settings: " + $_.Exception.Message)
+            }
+        }
+    } finally { $done.Dispose() }
+}

@@ -45,6 +45,7 @@ public partial class App : Application
         base.OnStartup(e);
         L10n.Initialize(null);
         var command = AppCommands.Parse(e.Args);
+        var installerSetup = e.Args is ["--setup-obsidian"];
         if (BuildFlavor.TasksPreview)
         {
             TestMode = true;
@@ -56,13 +57,14 @@ public partial class App : Application
             DataDirectory = Path.GetFullPath(e.Args[1]);
             Config.NotesFolder = Path.Combine(DataDirectory, "notes");
         }
-        else if (e.Args.Length > 0 && command is null)
+        else if (e.Args.Length > 0 && command is null && !installerSetup)
         {
             MessageBox.Show(L10n.Text("App.xaml.Text01")); Shutdown(); return;
         }
         mutex = new Mutex(true, "Local\\" + BuildFlavor.Profile + ".Desktop", out ownsMutex);
         if (!ownsMutex)
         {
+            if (installerSetup) command = AppCommands.Parse(["--command", "settings"]);
             if (command is not null)
             {
                 try { AppCommandPipe.Send(CommandPipeName, command).GetAwaiter().GetResult(); }
@@ -73,6 +75,13 @@ public partial class App : Application
         }
         if (command?.Id == "exit") { Shutdown(); return; }
         Directory.CreateDirectory(DataDirectory);
+        if (installerSetup && !File.Exists(ConfigPath))
+        {
+            Safe(() => new ObsidianSetupWindow(this).ShowDialog());
+            Shutdown();
+            return;
+        }
+        if (installerSetup) command = AppCommands.Parse(["--command", "settings"]);
         if (File.Exists(ConfigPath))
         {
             try { Config = JsonSerializer.Deserialize<Settings>(File.ReadAllText(ConfigPath)) ?? new(); }
@@ -107,7 +116,7 @@ public partial class App : Application
         if (needsCliSetup) Dispatcher.BeginInvoke(new Action(() => Safe(() => new SettingsWindow().ShowDialog())));
         else
         {
-            if (Notes.Count == 0 && Config.RecentlyClosedWindows.Count == 0 && command?.Id is not ("new" or "restore-closed")) Safe(NewNote);
+            if (Notes.Count == 0 && Config.RecentlyClosedWindows.Count == 0 && command?.Id is not ("new" or "restore-closed" or "settings")) Safe(NewNote);
             if (command is not null) Dispatcher.BeginInvoke(new Action(() => ExecuteCommand(command)));
         }
         SessionEnding += (_, args) => { if (!PrepareExit()) args.Cancel = true; };
@@ -175,9 +184,18 @@ public partial class App : Application
     public void SaveConfig()
     {
         Config.Windows = Notes.Select(x => x.Placement).ToList();
-        var temporary = ConfigPath + ".tmp";
-        File.WriteAllText(temporary, JsonSerializer.Serialize(Config, new JsonSerializerOptions { WriteIndented = true }));
-        File.Move(temporary, ConfigPath, true);
+        WriteSettings(Config, overwrite: true);
+    }
+
+    internal static void WriteSettings(Settings settings, bool overwrite)
+    {
+        var temporary = overwrite ? ConfigPath + ".tmp" : Path.Combine(DataDirectory, Path.GetRandomFileName());
+        try
+        {
+            File.WriteAllText(temporary, JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true }));
+            File.Move(temporary, ConfigPath, overwrite);
+        }
+        finally { if (File.Exists(temporary)) File.Delete(temporary); }
     }
 
     public void SaveGoogleCredentialsPath(string path)
