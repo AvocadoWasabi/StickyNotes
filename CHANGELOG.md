@@ -8,6 +8,8 @@ See the [README](README.en.md) for usage and [GitHub Releases](https://github.co
 
 ## Unreleased
 
+- Choose the application folder in `Install.cmd`. For updates, the folder picker opens at the existing Start menu shortcut target when available.
+
 - Add **… → Move checked tasks to end**, which moves checked tasks to the end of each checklist while keeping their order, children, blank lines and ordered-list numbers. Reading mode saves immediately with backup and conflict checks; while editing, only the draft changes as one Undo step.
 
 - Append a scope clarification and a reference to THIRD-PARTY-NOTICES.txt after the MIT text in LICENSE, in English, Japanese and Simplified Chinese.

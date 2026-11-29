@@ -9,7 +9,7 @@
 För Windows 10 / 11 (x64). Administratörsrättigheter och separat installation av .NET behövs inte.
 
 1. Hämta **StickyNotes-win-x64.zip** från [Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest). `Source code` innehåller källkoden.
-2. Packa upp hela ZIP-filen och kör `Install.cmd`.
+2. Packa upp hela ZIP-filen och kör `Install.cmd`. Välj en tom mapp med skrivbehörighet vid nyinstallation. Vid uppdatering väljer du den befintliga installationsmappen.
 3. Starta **Markdown Sticky Notes** från Start-menyn.
 
 Du kan också köra `StickyNotes.exe` direkt ur den uppackade mappen och behålla alla medföljande filer. Appen är osignerad och Windows kan be om bekräftelse. Automatisk start registreras inte.
@@ -63,7 +63,7 @@ För att uppdatera: spara ändringar, avsluta via meddelandefältet, packa upp n
 
 | Data | Plats |
 | --- | --- |
-| Program | %LOCALAPPDATA%/Programs/MarkdownStickyNotes |
+| Program | Mappen som valdes vid installationen |
 | Inställningar och inloggningsuppgifter | %LOCALAPPDATA%/StickyNotes |
 | Kopior före skrivning | %LOCALAPPDATA%/StickyNotes/backups |
 | Anteckningar | Valt valv/mapp |

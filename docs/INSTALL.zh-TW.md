@@ -9,7 +9,7 @@
 適用於 Windows 10 / 11（x64），無需系統管理員權限或另外安裝 .NET。
 
 1. 從 [Releases](https://github.com/AvocadoWasabi/StickyNotes/releases/latest) 下載 **StickyNotes-win-x64.zip**；`Source code` 供開發使用。
-2. 完整解壓縮後執行 `Install.cmd`。
+2. 完整解壓縮後執行 `Install.cmd`。 首次安裝時請選擇可寫入的空資料夾。更新時請選擇原本的安裝資料夾。
 3. 從開始功能表啟動 **Markdown Sticky Notes**。
 
 免安裝使用時，直接執行解壓縮資料夾內的 `StickyNotes.exe`，請保留整個資料夾。應用程式未簽署，Windows 可能顯示確認。程式不會登錄自動啟動。
@@ -65,7 +65,7 @@
 
 | 資料 | 位置 |
 | --- | --- |
-| 已安裝應用程式 | `%LOCALAPPDATA%/Programs/MarkdownStickyNotes` |
+| 已安裝應用程式 | 安裝時選擇的資料夾 |
 | 設定與憑證 | `%LOCALAPPDATA%/StickyNotes` |
 | 寫入前備份 | `%LOCALAPPDATA%/StickyNotes/backups` |
 | 筆記 | 所選 Vault／資料夾 |
